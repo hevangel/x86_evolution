@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>x86 evolution</title>
+  <meta name="description" content="How x86 pins, instructions, and features changed from the 8080 to current Intel and AMD chips, why each change was made, and whether it lasted.">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    try {
+      const query = new URLSearchParams(location.search).get("theme");
+      const saved = query || localStorage.getItem("x86-theme");
+      const theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#stage">Skip to the history</a>
+  <header class="top">
+    <div class="brand">
+      <p class="kicker">Intel and AMD</p>
+      <h1>x86 evolution</h1>
+    </div>
+    <div class="tools">
+      <label class="search">
+        <span>Search</span>
+        <input id="search" type="search" placeholder="pins, AVX, long mode…" autocomplete="off">
+      </label>
+      <label>Vendor
+        <select id="vendor">
+          <option value="all">Both</option>
+          <option value="intel">Intel</option>
+          <option value="amd">AMD</option>
+        </select>
+      </label>
+      <label>Kind
+        <select id="kind">
+          <option value="all">All</option>
+          <option value="pin">Pins</option>
+          <option value="instruction">Instructions</option>
+          <option value="feature">Features</option>
+        </select>
+      </label>
+      <label>Aging
+        <select id="age">
+          <option value="all">All</option>
+          <option value="enduring">Enduring</option>
+          <option value="mixed">Mixed</option>
+          <option value="retired">Retired</option>
+          <option value="niche">Niche</option>
+          <option value="current">Current</option>
+        </select>
+      </label>
+      <label class="check"><input id="split" type="checkbox"> Vendor split</label>
+      <button id="theme" type="button">Dark mode</button>
+      <button id="manual" type="button">Manual</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav id="rail" aria-label="Generations"></nav>
+    <main id="stage">
+      <p id="status" class="status">Loading the catalog…</p>
+    </main>
+    <aside id="reader" aria-label="Official document">
+      <div class="reader-bar">
+        <div>
+          <p id="reader-kicker" class="kicker">Official document</p>
+          <h2 id="reader-title">Choose a citation</h2>
+        </div>
+        <button id="reader-close" type="button" class="ghost">Close</button>
+      </div>
+      <p id="reader-note" class="reader-note">Each change has a button for the Intel or AMD publication it is based on. The manual opens here, at the cited section, and is not stored in this site.</p>
+      <p id="reader-locator" class="locator" hidden></p>
+      <div class="reader-actions">
+        <a id="reader-pdf" class="action" hidden target="_blank" rel="noreferrer">Open PDF</a>
+        <a id="reader-official" class="action" hidden target="_blank" rel="noreferrer">Publisher page</a>
+      </div>
+      <p id="reader-wait" class="wait" hidden>Opening the manual…</p>
+      <div id="reader-frame" class="frame"></div>
+    </aside>
+  </div>
+  <script type="module" src="assets/site.js"></script>
+</body>
+</html>

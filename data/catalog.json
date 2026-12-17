@@ -1,0 +1,1793 @@
+{
+  "updated": "2026-12-17",
+  "intro": "A generation-by-generation account of x86, from the 8080 that the 8086 was designed to replace through the Intel and AMD chips shipping on 17 December 2026. Each entry is a change in the pins, the instruction set, or the machinery around them: why it was introduced, and whether it is still ordinary, a compatibility scar, or a dead end. Derivative names (DX2, Celeron, Duron, Xeon, Ryzen) sit on the generation that introduced the idea. Nova Lake and desktop Zen 6 are not given product cards: they were not shipping products on this date.",
+  "footer": "Site text is original and MIT licensed. Intel and AMD manuals remain their copyright and are loaded from the publisher or from a public archive of that exact edition. This site does not redistribute those PDFs. Printed page numbers in old manuals are not the PDF viewer's page numbers; the citation names the section.",
+  "legend": [
+    { "id": "enduring", "label": "Enduring", "text": "Still ordinary on current Intel and AMD chips." },
+    { "id": "mixed", "label": "Mixed", "text": "Part survived, or it survived as a compatibility scar." },
+    { "id": "retired", "label": "Retired", "text": "Gone from current products, or left behind as an unused encoding." },
+    { "id": "niche", "label": "Niche", "text": "Still real, but only in embedded, server, or a narrow software path." },
+    { "id": "current", "label": "Current", "text": "Shipping now. Too new to call lasting or dead." }
+  ],
+  "documents": {
+    "mcs80": {
+      "title": "MCS-80 User's Manual",
+      "publisher": "Intel",
+      "date": "October 1977",
+      "official": "https://bitsavers.org/components/intel/MCS80/98-153D__MCS-80_Users_Manual_Oct77.pdf",
+      "pdf": "https://bitsavers.org/components/intel/MCS80/98-153D__MCS-80_Users_Manual_Oct77.pdf",
+      "note": "Intel order 98-153D. Bitsavers scan. Intel does not currently distribute this edition. The browser fetches byte ranges, so the first pages can open before the whole file arrives."
+    },
+    "i8086": {
+      "title": "The 8086 Family User's Manual",
+      "publisher": "Intel",
+      "date": "October 1979",
+      "official": "https://bitsavers.org/components/intel/8086/9800722-03_The_8086_Family_Users_Manual_Oct79.pdf",
+      "pdf": "https://bitsavers.org/components/intel/8086/9800722-03_The_8086_Family_Users_Manual_Oct79.pdf",
+      "note": "Intel order 9800722-03. Bitsavers scan of the October 1979 manual. It is a large image-heavy PDF; the viewer requests ranges instead of downloading it up front. Printed pages such as 2-11 are chapter pages, not the viewer's page counter."
+    },
+    "i286": {
+      "title": "80286 and 80287 Programmer's Reference Manual",
+      "publisher": "Intel",
+      "date": "1987",
+      "official": "https://bitsavers.org/components/intel/80286/210498-005_80286_and_80287_Programmers_Reference_Manual_1987.pdf",
+      "pdf": "https://bitsavers.org/components/intel/80286/210498-005_80286_and_80287_Programmers_Reference_Manual_1987.pdf",
+      "note": "Intel order 210498-005. Bitsavers scan. Use the real-address and protected-mode chapters named in the citation."
+    },
+    "i386": {
+      "title": "386 DX Programmer's Reference Manual",
+      "publisher": "Intel",
+      "date": "1990",
+      "official": "https://bitsavers.org/components/intel/80386/230985-003_386DX_Microprocessor_Programmers_Reference_Manual_1990.pdf",
+      "pdf": "https://bitsavers.org/components/intel/80386/230985-003_386DX_Microprocessor_Programmers_Reference_Manual_1990.pdf",
+      "note": "Intel order 230985-003. Bitsavers scan of the 1990 386DX programmer's manual."
+    },
+    "i486": {
+      "title": "Intel 486 Programmer's Reference Manual",
+      "publisher": "Intel",
+      "date": "1992",
+      "official": "https://bitsavers.org/components/intel/80486/1992_Intel_486_Programmers_Reference_Manual.pdf",
+      "pdf": "https://bitsavers.org/components/intel/80486/1992_Intel_486_Programmers_Reference_Manual.pdf",
+      "note": "Bitsavers scan of the 1992 Intel 486 programmer's manual, covering the on-chip cache, the integrated floating-point unit, and the new instructions."
+    },
+    "pentium": {
+      "title": "Pentium Processor User's Manual, Volume 1",
+      "publisher": "Intel",
+      "date": "1993",
+      "official": "https://bitsavers.org/components/intel/pentium/1993_Intel_Pentium_Processor_Users_Manual_Volume_1.pdf",
+      "pdf": "https://bitsavers.org/components/intel/pentium/1993_Intel_Pentium_Processor_Users_Manual_Volume_1.pdf",
+      "note": "Intel's 1993 Pentium user's manual, volume 1. Bitsavers scan. This is the original P5 description of the dual pipeline and the external bus."
+    },
+    "sdm1": {
+      "title": "Intel 64 and IA-32 Architectures SDM, Volume 1",
+      "publisher": "Intel",
+      "date": "February 2026",
+      "official": "https://cdrdv2-public.intel.com/874241/253665-090-sdm-vol-1.pdf",
+      "pdf": "https://cdrdv2-public.intel.com/874241/253665-090-sdm-vol-1.pdf",
+      "note": "Intel order 253665-090US, February 2026, hosted by Intel. About 3.6 MB, so it opens faster than the historical scans. Section 2.1 is the architecture history. Later chapters are the current programming model. Intel's manual index is at intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html."
+    },
+    "amd1": {
+      "title": "AMD64 Architecture Programmer's Manual, Volume 1",
+      "publisher": "AMD",
+      "date": "May 2026",
+      "official": "https://docs.amd.com/v/u/en-US/24592_3.25_APM_Vol1_PUB",
+      "pdf": "https://kib.kiev.ua/x86docs/AMD/AMD64/24592_APM_v1-r3.25.pdf",
+      "note": "AMD publication 24592, revision 3.25, May 2026. The publisher button opens AMD's reader. The panel loads the same revision as a PDF from the x86docs archive so a browser can show the file directly. About 4.8 MB."
+    },
+    "amd2": {
+      "title": "AMD64 Architecture Programmer's Manual, Volume 2",
+      "publisher": "AMD",
+      "date": "October 2026",
+      "official": "https://docs.amd.com/v/u/en-US/24593_3.46_APM_Vol2",
+      "pdf": "https://kib.kiev.ua/x86docs/AMD/AMD64/24593_APM_v2-r3.46.pdf",
+      "note": "AMD publication 24593, revision 3.46, October 2026, system programming. The publisher button opens AMD's reader. The panel loads that revision from the x86docs archive."
+    },
+    "amd3": {
+      "title": "AMD64 Architecture Programmer's Manual, Volume 3",
+      "publisher": "AMD",
+      "date": "Revision 3.36",
+      "official": "https://docs.amd.com/v/u/en-US/24592_3.25_APM_Vol1_PUB",
+      "pdf": "https://kib.kiev.ua/x86docs/AMD/AMD64/24594_APM_v3-r3.36.pdf",
+      "note": "AMD publication 24594, revision 3.36, the general-purpose and system instruction reference. The publisher button opens AMD's manual set. This PDF is the x86docs copy of revision 3.36, which may lag AMD's newest reader."
+    },
+    "intel200s": {
+      "title": "Intel Core Ultra 200S Plus announcement",
+      "publisher": "Intel",
+      "date": "11 March 2026",
+      "official": "https://www.intel.com/content/www/us/en/newsroom/news/client-computing/intel-announces-new-intel-core-ultra-200s-plus-series-desktop-processors.html",
+      "pdf": null,
+      "note": "Intel newsroom, 11 March 2026. A web page, not a PDF, so it stays on the publisher button. It is the source for the 270K Plus and 250K Plus core counts and the March 26 availability."
+    },
+    "intelS3": {
+      "title": "Intel Core Ultra Series 3 launch",
+      "publisher": "Intel",
+      "date": "5 January 2026",
+      "official": "https://www.intc.com/news-events/press-releases/detail/1757/ces-2026-intel-core-ultra-series-3-debuts-as-first-built",
+      "pdf": null,
+      "note": "Intel press release, CES, 5 January 2026. A web page. Source for 18A, the Series 3 core and graphics counts, 50 NPU TOPS on the top SKUs, and availability from 27 January 2026."
+    },
+    "amd2026": {
+      "title": "AMD Ryzen and Radeon: 2026 Year in Review",
+      "publisher": "AMD",
+      "date": "2026",
+      "official": "https://www.amd.com/en/corporate/amd-story/radeon-ryzen-year-in-review.html",
+      "pdf": null,
+      "note": "AMD's own 2026 year-in-review page. Source for the Ryzen 9 9950X3D2 (on sale 22 April 2026, cache on both chiplets, 208 MB, up to 5.6 GHz) and for AM5 support stated through 2029."
+    }
+  },
+  "diagrams": {
+    "segments": {
+      "title": "Segment times 16, plus offset",
+      "blurb": "A 16-bit segment is shifted left four bits and added to a 16-bit offset. That makes a 20-bit address, and it also makes many names for one byte."
+    },
+    "registers": {
+      "title": "The same registers, widened",
+      "blurb": "Select a register. The highlight follows that name into later modes. The 8086 manual, printed page 2-8, is the correspondence this diagram uses.",
+      "columns": [
+        {
+          "era": "8080",
+          "regs": [
+            { "name": "A", "line": "ax", "text": "The 8080 accumulator becomes AL, the low half of AX. AX widens to EAX, then RAX. RAX is still the usual integer return register." },
+            { "name": "B,C", "line": "cx", "text": "The 8080 BC pair becomes CX (B is CH, C is CL). CX was the dedicated count register for shifts and string ops. RCX still is, and it is also the fourth integer argument in the 64-bit calling convention." },
+            { "name": "D,E", "line": "dx", "text": "DE becomes DX. DX was the data register and the high half of 32-bit results. RDX is the third integer argument and the high half of a 128-bit multiply." },
+            { "name": "H,L", "line": "bx", "text": "HL was the 8080's memory pointer. It becomes BX, the base register that can address memory. RBX is a callee-saved register in the 64-bit ABI." },
+            { "name": "SP", "line": "sp", "text": "The stack pointer never changed jobs. It grew from 16 bits to RSP." },
+            { "name": "PC", "line": "ip", "text": "The program counter becomes IP, then EIP, then RIP. In 64-bit mode RIP can also be the base of a data address." },
+            { "name": "Flags", "line": "flags", "text": "Sign, zero, auxiliary carry, parity, and carry come from the 8080. The 8086 adds trap, interrupt, direction, and overflow. Later modes add a lot more, but those five results are still how integer code branches." }
+          ]
+        },
+        {
+          "era": "8086",
+          "regs": [
+            { "name": "AX", "line": "ax", "text": "AX is the 16-bit accumulator. AH and AL are separately addressable, which is why later widening never deleted the 8-bit forms." },
+            { "name": "BX", "line": "bx", "text": "BX is the general base. In real mode, memory operands use BX or BP as a base, plus SI or DI as an index." },
+            { "name": "CX", "line": "cx", "text": "CX counts LOOP, REP, and shifts. That special case is still encoded in the modern chips." },
+            { "name": "DX", "line": "dx", "text": "DX holds I/O port numbers for IN and OUT, and the high half of MUL and DIV. Port I/O is niche now. The high-half job remains." },
+            { "name": "SP", "line": "sp", "text": "The stack pointer never changed jobs. It grew from 16 bits to RSP." },
+            { "name": "BP", "line": "bp", "text": "BP is new. It addresses the stack segment, which is why frame pointers exist. The 64-bit ABI can omit the frame pointer; RBP is then a normal callee-saved register." },
+            { "name": "IP", "line": "ip", "text": "The program counter becomes IP, then EIP, then RIP. In 64-bit mode RIP can also be the base of a data address." },
+            { "name": "FLAGS", "line": "flags", "text": "Sign, zero, auxiliary carry, parity, and carry come from the 8080. The 8086 adds trap, interrupt, direction, and overflow." },
+            { "name": "SI", "line": "si", "text": "SI is the source index for string instructions. RSI is the second integer argument in the System V ABI." },
+            { "name": "DI", "line": "di", "text": "DI is the destination index. RDI is the first integer argument in the System V ABI, which is why string instructions and the calling convention still share a register." },
+            { "name": "CS DS SS ES", "line": "seg", "text": "Four segment registers pick 64 KB windows. FS and GS arrive on the 386. In 64-bit mode CS, DS, and SS are mostly ignored and FS or GS holds the thread pointer. Segments as a memory model died. Two of the registers did not." }
+          ]
+        },
+        {
+          "era": "386",
+          "regs": [
+            { "name": "EAX", "line": "ax", "text": "The 386 widens the general registers to 32 bits without renaming them. AX is still the low 16 bits. That aliasing is why a 16-bit write still has odd partial-register costs on modern cores." },
+            { "name": "FS GS", "line": "seg", "text": "FS and GS are extra segment bases. Operating systems use them for the thread-local pointer. They are the part of segmentation that 64-bit software still touches." }
+          ]
+        },
+        {
+          "era": "x86-64",
+          "regs": [
+            { "name": "RAX", "line": "ax", "text": "RAX is EAX widened again, plus the REX prefix that selects the 64-bit form. The low halves keep their old names." },
+            { "name": "R8–R15", "line": "r8", "text": "Eight new integer registers. They exist only in long mode and need a REX prefix. This is the largest integer-register change since 1978, and compilers use them constantly." },
+            { "name": "RIP", "line": "ip", "text": "RIP-relative data addressing lets position-independent code reach globals with a 32-bit displacement. It is the default address mode for shared libraries." }
+          ]
+        }
+      ]
+    },
+    "pins8086": {
+      "title": "Where the 40 pins went",
+      "blurb": "A logical view of the 8086 package, not a numbered pinout. Select a group.",
+      "groups": [
+        { "name": "AD15:0", "text": "These 16 pins carry the low address in the first clock of a bus cycle and the data afterward. A 40-pin DIP cannot hold 20 address pins and 16 data pins as separate wires. The 8085 had already shared its low address byte with data; the 8086 shares the entire data bus." },
+        { "name": "A19:16 / status", "text": "The top four address bits share pins with status signals. After the address is latched, those pins report what the cycle is doing. External latches, strobed by ALE, hold the address." },
+        { "name": "Control", "text": "RD, WR, and the queue-status and bus-cycle signals are the part a memory or I/O chip actually obeys. They are not multiplexed with the address, because the devices have to see them for the whole cycle." },
+        { "name": "MN/MX", "text": "One pin selects minimum or maximum mode. Minimum mode talks to a small board. Maximum mode gives the bus-grant pins to a coprocessor or another bus master. The same die serves both, which is a package compromise, not an instruction-set one." }
+      ]
+    },
+    "widths": {
+      "title": "External data width against the programming model",
+      "blurb": "The programming width and the pin width diverge whenever a cheaper board, or a fatter burst bus, pays better. Select a part.",
+      "rows": [
+        { "name": "8080 · 8-bit data", "text": "Sixteen address pins and eight data pins are separate. The ISA and the package agree: both are 8-bit data." },
+        { "name": "8086 · 16-bit data", "text": "The programmer sees 16-bit registers. The package carries 16 data bits, time-shared with the address." },
+        { "name": "8088 · 8-bit data", "text": "Same programmer model as the 8086. The data pins are cut to eight so a PC board can reuse 8-bit support chips. This is the first time the external bus is allowed to lie about the ISA." },
+        { "name": "286 · 16-bit data, 24-bit address", "text": "More pins, so address and data split again. The programmer is still 16-bit. The address pins grow to 24 bits, which the real-mode programmer cannot name cleanly." },
+        { "name": "386DX · 32 and 32", "text": "For a few years the external bus matches the new 32-bit registers. It does not stay matched." },
+        { "name": "386SX · 16-bit data", "text": "The 8088 trick again: a 32-bit CPU on a 16-bit, 24-bit-address board." },
+        { "name": "Pentium · 64-bit data", "text": "The programmer is still 32-bit. The data bus is 64 bits so the dual pipeline and the burst cache line can be fed. After this, 'bus width equals register width' is not a rule." }
+      ]
+    },
+    "modes": {
+      "title": "Modes stacked on modes",
+      "blurb": "Each mode was added to run the previous software. Select one.",
+      "nodes": [
+        { "name": "Real", "text": "The 8086 world. Segment times 16 plus offset, no protection. Current chips still boot here. Application software left a long time ago." },
+        { "name": "Protected", "text": "The 286 adds rings and descriptors. The 386 adds 32-bit segments and paging. Modern kernels live in ring 0 and put programs in ring 3. The descriptor-per-memory-region model itself was abandoned for a flat address space plus pages." },
+        { "name": "Virtual 8086", "text": "The 386 runs real-mode code as a protected-mode task. DOS boxes used it. Current operating systems emulate that software instead. The mode still exists and almost nobody enters it." },
+        { "name": "Long", "text": "AMD64's 64-bit mode. 64-bit registers, RIP-relative addressing, and a flat paged space. This is the mode desktop and server software actually runs." },
+        { "name": "Compatibility", "text": "Inside long mode, a 32-bit or 16-bit protected-mode process still runs. It is how 32-bit programs survive on a 64-bit OS. That job is exactly what virtual-8086 did for DOS, done again one level up." },
+        { "name": "SMM", "text": "System management mode, from the 386SL era, is a hidden operating mode for firmware. It is still there, still invisible to the OS, and still a favorite place for firmware bugs. Niche, and not going away." }
+      ]
+    },
+    "simd": {
+      "title": "SIMD width, and the branches that died",
+      "blurb": "Width is drawn to scale. Color is the aging judgment. Select a family.",
+      "lanes": [
+        { "year": "1997", "name": "MMX", "bits": 64, "age": "mixed", "text": "Packed integer in the x87 registers. The opcodes still run. Aliasing them onto the floating-point stack was the part that failed: EMMS, and the ban on mixing MMX with x87, are scars. SSE gave media code its own registers." },
+        { "year": "1998", "name": "3DNow!", "bits": 64, "age": "retired", "text": "AMD packed single-precision float before SSE. Intel never implemented it. AMD's current Volume 1 says 3DNow has been superseded by SSE. Zen does not perform the 3DNow arithmetic." },
+        { "year": "1999", "name": "SSE", "bits": 128, "age": "enduring", "text": "Eight new XMM registers and 32-bit float. The register file is the one every later SIMD extension widens. XMM0 through XMM15 are still the bottom of YMM and ZMM." },
+        { "year": "2000", "name": "SSE2", "bits": 128, "age": "enduring", "text": "Packed double and integer in the same XMM registers. Mandatory in 64-bit software. Scalar SSE2 replaced x87 for new math even though x87 is still in the chip." },
+        { "year": "2011", "name": "AVX", "bits": 256, "age": "enduring", "text": "VEX encoding and 256-bit YMM. Three-operand instructions remove the SSE move tax. Software still clears the upper bits because early Intel cores penalized mixing 128-bit and 256-bit code." },
+        { "year": "2011", "name": "XOP / FMA4", "bits": 128, "age": "retired", "text": "AMD's own extensions on Bulldozer. Intel shipped FMA3 instead. Zen implements FMA3 and drops XOP and FMA4. The first vendor to specify the encoding lost." },
+        { "year": "2013", "name": "AVX2", "bits": 256, "age": "enduring", "text": "Integer SIMD catches up to 256 bits, and FMA3 becomes baseline. This is what desktop compilers emit today on both vendors." },
+        { "year": "2019", "name": "AVX-512", "bits": 512, "age": "mixed", "text": "Full width on recent Intel server chips and on AMD Zen 4 and Zen 5. Intel shipped it on Ice Lake and Tiger Lake laptops, then fused it off when Alder Lake's efficiency cores lacked it. The widest SIMD in the architecture is vendor-split." }
+      ]
+    },
+    "pipelines": {
+      "title": "Pipeline depth, where the public number is real",
+      "blurb": "Bars are drawn only when the stage count is a published description of that core. A faded bar means the count is deliberately omitted.",
+      "rows": [
+        { "name": "486", "stages": 5, "text": "Five stages, one instruction per clock in the best case. This is the baseline Pentium and the Pentium 4 both reacted to." },
+        { "name": "Pentium", "stages": 5, "text": "Still about five stages, but two integer pipes. Pairing rules are rigid. The idea that survives is issuing more than one instruction, not the U/V pairing table." },
+        { "name": "Pentium 4", "stages": 20, "text": "Willamette's public pipeline is about 20 stages, built to reach a high clock. A trace cache holds already-decoded operations so the long pipe is not refilled from x86 bytes every time." },
+        { "name": "Prescott", "stages": 31, "text": "About 31 stages. The clock-first bet peaks here and loses to the shorter Pentium M and Core 2 pipes. NetBurst is the clearest retired microarchitecture in this guide." },
+        { "name": "Bulldozer", "stages": null, "text": "No stage count is shown, because the failure was not a published stage number. Two integer cores share one floating-point unit. Zen throws the module out." },
+        { "name": "Core / Zen", "stages": null, "text": "Both vendors came back to a shorter, wider, out-of-order core. Exact stage counts differ by generation and are not needed to see the reversal: clock-at-all-costs lost to work-per-clock and work-per-watt." }
+      ]
+    },
+    "splitfork": {
+      "title": "Where Intel and AMD actually diverged",
+      "blurb": "Select a row to jump to that change. The instruction set usually reconverged. The package, the encoding, and a few extensions did not.",
+      "rows": [
+        { "topic": "Who may build x86", "intel": "Sole source until the courts and the license said otherwise.", "amd": "Am386 ships a compatible CPU in 1991.", "change": "am386-license" },
+        { "topic": "64-bit x86", "intel": "Itanium is the 64-bit plan, then Intel 64 follows AMD.", "amd": "AMD64 long mode, 2003.", "change": "k8-amd64" },
+        { "topic": "Memory controller", "intel": "External northbridge until Nehalem, 2008.", "amd": "On the Opteron die in 2003.", "change": "k8-imc" },
+        { "topic": "Packed float before SSE", "intel": "Waits for SSE and new registers.", "amd": "3DNow! on K6-2, later removed.", "change": "k62-3dnow" },
+        { "topic": "FMA encoding", "intel": "FMA3 wins.", "amd": "FMA4 and XOP on Bulldozer, then dropped.", "change": "bd-xop" },
+        { "topic": "AVX-512 on client", "intel": "Shipped on some laptops, then removed.", "amd": "Zen 4 and Zen 5 keep it.", "change": "adl-avx512" },
+        { "topic": "SMT on new desktop cores", "intel": "Arrow Lake desktop ships without Hyper-Threading.", "amd": "Zen still has two threads per core.", "change": "arl-nosmt" },
+        { "topic": "Socket longevity", "intel": "LGA1851 is a short desktop socket.", "amd": "AM5 stated through 2029.", "change": "z5-am5" }
+      ]
+    }
+  },
+  "chips": [
+    {
+      "id": "i8080",
+      "name": "8080",
+      "vendor": "intel",
+      "year": 1974,
+      "line": "8-bit NMOS, 40-pin DIP",
+      "covers": "8080A and the MCS-80 boards around it. The 8085 is the multiplexed-bus follow-on, not a separate card.",
+      "summary": "The baseline the 8086 was designed to outgrow and still compile from. Its package already shows the constraint that shapes the next ten years: forty pins, and a programmer model small enough to translate by hand.",
+      "changes": [
+        {
+          "id": "i8080-bus",
+          "kind": "pin",
+          "title": "Separate address and data pins",
+          "what": "Sixteen address pins and eight data pins are separate wires, plus status and control. Nothing on the data bus is time-shared with the address.",
+          "why": "An 8-bit data path and a 64 KB space fit in 40 pins with room for control. There was no need yet to multiplex.",
+          "age": "retired",
+          "ageWhy": "The separate 8-bit data bus is gone. The lesson, that the package budget decides the external bus, is the reason the 8085 and then the 8086 start sharing pins.",
+          "cites": [{ "doc": "mcs80", "locator": "MCS-80 User's Manual, processor pin description and system bus" }]
+        },
+        {
+          "id": "i8080-isa",
+          "kind": "instruction",
+          "title": "Accumulator machine, no multiply",
+          "what": "Arithmetic lands in A. BC, DE, and HL are pairs. There is no hardware multiply or divide. Decimal adjust and a small flag set cover the rest.",
+          "why": "That is what fit in a mid-1970s NMOS die aimed at terminals, cash registers, and early microcomputers. The 8080 assembler was the installed base the 8086 had to import.",
+          "age": "retired",
+          "ageWhy": "The 8080 encodings do not run on x86. The register jobs and the flag results were translated rather than abandoned, which is why AL, CX, and the condition codes still look familiar.",
+          "diagram": "registers",
+          "cites": [
+            { "doc": "mcs80", "locator": "MCS-80 User's Manual, instruction set" },
+            { "doc": "i8086", "locator": "8086 Family User's Manual, 8080/8085 register and flag correspondence, printed 2-8" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i8086",
+      "name": "8086",
+      "vendor": "intel",
+      "year": 1978,
+      "line": "16-bit HMOS, 40-pin DIP",
+      "covers": "8086 and the 8086-2 clock ratings. The 8088 has its own card.",
+      "summary": "The first x86. Sixteen-bit registers, a 1 MB segmented space, and a bus interface that overlaps fetch with execution. Almost every later change is either an extension of this model or a repair of it.",
+      "changes": [
+        {
+          "id": "i8086-mux",
+          "kind": "pin",
+          "title": "Address and data share pins",
+          "what": "AD15:0 carry the address at the start of a bus cycle and data afterward. A19:A16 share pins with status. An external latch, strobed by ALE, holds the address.",
+          "why": "Twenty address bits plus sixteen data bits do not fit in a 40-pin DIP. The 8085 had already multiplexed its low address byte for the same reason.",
+          "age": "retired",
+          "ageWhy": "Once packages passed 68 pins, address and data split again. Pin multiplexing of a parallel system bus is gone. Time-sharing the package did not go away: today's pins are power, ground, DRAM, and serial links, still far fewer than a naive drawing of the chip's internal buses.",
+          "diagram": "pins8086",
+          "cites": [{ "doc": "i8086", "locator": "8086 Family User's Manual, bus organization, printed chapter 1, and the pin functions in the processor chapter" }]
+        },
+        {
+          "id": "i8086-seg",
+          "kind": "feature",
+          "title": "Segments make a 1 MB address out of 16-bit registers",
+          "what": "A physical address is a segment register shifted left four bits, plus a 16-bit offset. Each segment is 64 KB. The four segment registers are CS, DS, SS, and ES.",
+          "why": "Programs needed more than 64 KB, and a full 32-bit pointer did not fit the die or the 8080 translation story. Shifting by four was cheap and produced 20 bits, one megabyte.",
+          "age": "mixed",
+          "ageWhy": "Real-mode segmentation is a boot path and a compatibility scar, not how applications address memory. The overlap (many segment:offset pairs, one byte) is why the PC later grew an A20 gate. The durable idea is the other one: a machine can have a wider physical address than its general registers. Paging and long mode are that idea done over.",
+          "diagram": "segments",
+          "cites": [{ "doc": "i8086", "locator": "Segmentation, printed 2-10, and physical address generation, printed 2-11" }]
+        },
+        {
+          "id": "i8086-string",
+          "kind": "instruction",
+          "title": "String instructions and the LOCK prefix",
+          "what": "MOVS, STOS, LODS, CMPS, and SCAS, with REP, walk a block using SI and DI. LOCK holds the bus for the next memory operation.",
+          "why": "Block moves were the inner loop of the machines this chip was sold into, and the 8086 family manual already describes multiprocessor systems that need a bus lock.",
+          "age": "mixed",
+          "ageWhy": "REP string moves still execute and still show up in small copies. Large copies became SIMD. LOCK survived as the architectural atomic, but current chips lock a cache line when they can and only take the old bus lock for split or uncached cases.",
+          "cites": [
+            { "doc": "i8086", "locator": "String instructions, the LOCK prefix, and the multiprocessor section of the 8086 Family User's Manual" },
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1 (253665-090, February 2026), atomic operations and the LOCK prefix in the programming model" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i8088",
+      "name": "8088",
+      "vendor": "intel",
+      "year": 1979,
+      "line": "16-bit core, 8-bit external bus, 40-pin DIP",
+      "covers": "The CPU in the original IBM PC and PC/XT.",
+      "summary": "An 8086 with the data bus cut to eight bits. The programmer cannot tell, except by speed. That split between the ISA and the pins becomes a habit.",
+      "changes": [
+        {
+          "id": "i8088-bus",
+          "kind": "pin",
+          "title": "Eight-bit data bus, same instructions",
+          "what": "AD7:0 are multiplexed. The upper address pins are not shared with data. A 16-bit memory access takes two bus cycles. The prefetch queue is four bytes instead of six.",
+          "why": "The IBM PC could then use the cheaper 8-bit support chips and boards already built for 8080-class machines. Software compatibility with the 8086 was worth more than bus width.",
+          "age": "retired",
+          "ageWhy": "The 8088 bus is gone. The product pattern is not: 386SX, 486SX's missing FPU, and later binning all sell the same ISA on a cheaper package. Software is portable. The board is where the cost is cut.",
+          "diagram": "widths",
+          "cites": [
+            { "doc": "i8086", "locator": "8086 Family User's Manual, 8086/8088 memory-access differences, printed 2-15 and 2-16" },
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1.1, 16-bit processors and segmentation" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i186",
+      "name": "80186",
+      "vendor": "intel",
+      "year": 1982,
+      "line": "16-bit, integrated peripherals, 68-pin package",
+      "covers": "80186 and 80188. Not the IBM PC CPU. Embedded boards and a few non-PC computers.",
+      "summary": "The 8086 CPU plus the chip-selects, timers, and interrupt logic that a small board used to build from extra chips. The PC skipped it. Compilers did not skip the new instructions.",
+      "changes": [
+        {
+          "id": "i186-soc",
+          "kind": "feature",
+          "title": "Peripherals move onto the CPU",
+          "what": "Clock generator, interrupt controller, timers, DMA, and chip-selects are on the die. The package grows to 68 pins.",
+          "why": "An embedded board was mostly glue around an 8086. Integrating the glue cuts cost if the software does not require IBM PC-compatible peripheral addresses.",
+          "age": "niche",
+          "ageWhy": "The 80186 itself stays an embedded part. The PC's separate chipset won the desktop for another two decades. The idea returns when the chipset moves back onto the CPU: the memory controller on Opteron, then the SoC tiles on Meteor Lake. Integration won. This particular integration lost the volume market because it was not PC-compatible.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1, the 16-bit family, for the 80186's place in the architecture" }]
+        },
+        {
+          "id": "i186-ops",
+          "kind": "instruction",
+          "title": "ENTER, LEAVE, PUSHA, and immediate shifts",
+          "what": "The 186 adds ENTER and LEAVE, PUSHA and POPA, PUSH immediate, IMUL by an immediate, and shifts by an immediate count. The 8086 could only shift by 1 or by CL.",
+          "why": "Structured languages wanted a frame setup and a multiply that did not burn a register. These are compiler instructions, not peripheral instructions.",
+          "age": "mixed",
+          "ageWhy": "LEAVE, immediate shifts, PUSH immediate, and IMUL immediate are ordinary. ENTER is the one that aged badly: it is general and slow, and compilers emit the simpler PUSH plus MOV sequence instead. PUSHA is rare in new code because it saves more than a calling convention wants.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, instruction summary. ENTER, LEAVE, and the immediate forms are documented as part of the current integer set, which is why their aging can be checked against what compilers still emit." }]
+        }
+      ]
+    },
+    {
+      "id": "i286",
+      "name": "80286",
+      "vendor": "intel",
+      "year": 1982,
+      "line": "16-bit, 24-bit address, 68-pin package",
+      "covers": "The IBM PC/AT CPU and its clones.",
+      "summary": "Protected mode arrives, and with it rings, descriptors, and 16 MB of address. Real mode is still how DOS runs. Getting back from protected mode is the famous hole.",
+      "changes": [
+        {
+          "id": "i286-pm",
+          "kind": "feature",
+          "title": "Protected mode and a one-way trip",
+          "what": "Segment descriptors, four privilege rings, and a 24-bit physical address. LMSW can enter protected mode. The documented way back to real mode is a reset.",
+          "why": "Multiuser systems wanted isolation the 8086 could not express. Intel built the protection model the 8086 segment registers could grow into, instead of replacing them.",
+          "age": "mixed",
+          "ageWhy": "Rings 0 and 3 are still the privilege split of every OS. Rings 1 and 2 are niche. The 286 descriptor as the way to name memory lost to the 386's flat space and pages. The reset-to-leave-protected-mode behavior is retired; it is why the 386's virtual-8086 mode and later compatibility mode exist. Software that depended on 8086 address wrap met the 24-bit address bus and grew the PC/AT's A20 gate, a motherboard clamp, not a 286 pin.",
+          "diagram": "modes",
+          "cites": [{ "doc": "i286", "locator": "80286 Programmer's Reference Manual, real address mode and protected mode, including LMSW" }]
+        },
+        {
+          "id": "i286-pins",
+          "kind": "pin",
+          "title": "Address and data are separate again",
+          "what": "A 68-pin package carries a 16-bit data bus and a 24-bit address bus without multiplexing them together.",
+          "why": "The 8086 multiplex was a 40-pin compromise. With more pins, holding the address in an external latch was no longer worth the complexity.",
+          "age": "retired",
+          "ageWhy": "This exact bus is gone. Separating address and data lasted through the 486 and the Pentium's front-side bus. It ends when the shared front-side bus itself is replaced by a DRAM bus and point-to-point links.",
+          "cites": [{ "doc": "i286", "locator": "80286 Programmer's Reference Manual, hardware organization of the address and data buses" }]
+        }
+      ]
+    },
+    {
+      "id": "i386",
+      "name": "80386",
+      "vendor": "intel",
+      "year": 1985,
+      "line": "32-bit, 132-pin PGA on the DX",
+      "covers": "386DX. The SX is the next card. The 386SL adds system-management mode, mentioned under modes.",
+      "summary": "The programming model that 32-bit operating systems actually used. Paging, 32-bit registers, and a documented way to run old real-mode code under a protected OS.",
+      "changes": [
+        {
+          "id": "i386-32",
+          "kind": "feature",
+          "title": "32-bit registers and paging",
+          "what": "EAX through EDI, a 32-bit EIP, and 4 KB pages with a two-level page table. A segment can be the whole 4 GB space, so an OS can ignore segmentation and still keep protection.",
+          "why": "286 segments of 64 KB were the wrong container for Unix and for large DOS programs. A flat 32-bit address with pages matched what those systems already did on other CPUs.",
+          "age": "enduring",
+          "ageWhy": "This is still the 32-bit process model inside compatibility mode. Paging is how every current OS isolates memory. The 4 KB page, which seemed small later, is still the base page. Large pages were added beside it, not instead of it.",
+          "cites": [{ "doc": "i386", "locator": "386 DX Programmer's Reference Manual (230985-003), segmentation, paging, and the 32-bit register model" }]
+        },
+        {
+          "id": "i386-v86",
+          "kind": "feature",
+          "title": "Virtual 8086 mode",
+          "what": "A protected-mode flag runs 8086 code in a task, with I/O and interrupts intercepted by the host OS.",
+          "why": "The 286 could not run DOS and a protected OS at the same time without miserable resets. The installed DOS base was the market.",
+          "age": "retired",
+          "ageWhy": "Windows 9x and early Windows NT used it. Current systems emulate old 16-bit software, or drop it. The need that created the mode is enduring and was rebuilt as compatibility mode and as virtual machines. The mode itself is a fossil.",
+          "cites": [{ "doc": "i386", "locator": "386 DX Programmer's Reference Manual, virtual-8086 mode" }]
+        },
+        {
+          "id": "i386-addr",
+          "kind": "instruction",
+          "title": "Scaled index addressing",
+          "what": "A memory operand can be base plus index times 1, 2, 4, or 8, plus a displacement. Any general register can be a base.",
+          "why": "Array and structure access on a compiler target. The 8086's BX/BP plus SI/DI forms were too narrow for 32-bit code.",
+          "age": "enduring",
+          "ageWhy": "This is still the x86 address form. Long mode adds RIP-relative and removes most of the 16-bit restrictions, but the scaled index stays. Partial-register and segment prefixes around it are the part that aged into a performance footnote.",
+          "cites": [
+            { "doc": "i386", "locator": "386 DX Programmer's Reference Manual, addressing modes" },
+            { "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, memory model and addressing" }
+          ]
+        },
+        {
+          "id": "i386-pins",
+          "kind": "pin",
+          "title": "A 32-bit bus that the SX will refuse",
+          "what": "The 386DX in a 132-pin PGA has a 32-bit data bus and a 32-bit address bus, pipelined so the next address can be issued early.",
+          "why": "The internal width had doubled. An external 16-bit bus would have thrown away the reason to buy the chip, on the boards that could afford the pins.",
+          "age": "retired",
+          "ageWhy": "The DX bus is gone. Matching the pins to the register width did not become a rule: the SX, the Pentium's 64-bit bus, and the later serial links all break it on purpose.",
+          "cites": [{ "doc": "i386", "locator": "386 DX Programmer's Reference Manual, bus interface and physical address" }]
+        }
+      ]
+    },
+    {
+      "id": "i386sx",
+      "name": "80386SX",
+      "vendor": "intel",
+      "year": 1988,
+      "line": "32-bit core, 16-bit data bus, 24-bit address",
+      "covers": "386SX and the cheap 386 boards sold as a 286 replacement.",
+      "summary": "The 8088 move, repeated. A 386 programmer model on a 286-shaped board.",
+      "changes": [
+        {
+          "id": "i386sx-bus",
+          "kind": "pin",
+          "title": "16-bit data and 24-bit address",
+          "what": "The external data bus is 16 bits and the address bus is 24 bits. Software is 32-bit. The board looks like a 286 board.",
+          "why": "A 386DX motherboard was expensive in 1988. The SX let PC makers sell a 32-bit OS on the manufacturing line they already had.",
+          "age": "retired",
+          "ageWhy": "The part is retired. It is the cleanest evidence in this history that pin count is a product decision, not an architectural one. AMD's Am386 later ships into this same market.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1, the 386 family, including the 16-bit external bus of the SX" }]
+        }
+      ]
+    },
+    {
+      "id": "i486",
+      "name": "i486",
+      "vendor": "intel",
+      "year": 1989,
+      "line": "32-bit, on-die cache and FPU, 168-pin PGA",
+      "covers": "486DX, 486SX (FPU disabled), DX2 and DX4 clock-multiplied parts, and write-back later steppings.",
+      "summary": "The 386 pipeline pulled tight, with the cache and the floating-point unit finally on the same die. The clock-doubled DX2 also admits that the bus will not keep up with the core.",
+      "changes": [
+        {
+          "id": "i486-cache",
+          "kind": "feature",
+          "title": "On-die cache and a five-stage pipeline",
+          "what": "An 8 KB unified cache sits on the die. The pipeline is five stages, and many instructions complete at one per clock when the cache hits.",
+          "why": "A 386 with an external cache controller still spent its time on the bus. DRAM had not sped up with the CPU.",
+          "age": "enduring",
+          "ageWhy": "On-die cache is universal. The unified L1 is the part that did not last: the Pentium splits instruction and data caches because a unified cache fights itself when fetch and load happen together. Clock multiplication, introduced on the DX2, is also permanent in spirit. The core clock and the bus clock never reunite.",
+          "diagram": "pipelines",
+          "cites": [{ "doc": "i486", "locator": "Intel 486 Programmer's Reference Manual (1992), on-chip cache and pipeline" }]
+        },
+        {
+          "id": "i486-fpu",
+          "kind": "feature",
+          "title": "The x87 unit moves onto the DX die",
+          "what": "The 486DX includes the floating-point unit that was a separate 387. The 486SX is the same CPU with that unit disabled, and a companion SX socket can add it back.",
+          "why": "A separate coprocessor was an expensive option, and software emulated x87 slowly when it was absent. Enough applications now required floating point that the option was holding the platform back.",
+          "age": "mixed",
+          "ageWhy": "Floating point on the CPU is enduring. The x87 stack and its 80-bit extended format are the mixed part: every current chip still has them, because the ABI and old binaries require them, while new scalar math uses SSE2. The SX's socketed coprocessor is retired.",
+          "cites": [
+            { "doc": "i486", "locator": "Intel 486 Programmer's Reference Manual, integrated floating-point unit" },
+            { "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, x87 programming model, still specified" }
+          ]
+        },
+        {
+          "id": "i486-atomic",
+          "kind": "instruction",
+          "title": "CMPXCHG, XADD, and BSWAP",
+          "what": "CMPXCHG and XADD do a read-modify-write that multiprocessor software can build locks on. BSWAP reverses bytes. Cache-management instructions invalidate or write back.",
+          "why": "The 486 is a multiprocessor-capable chip with a cache. Software needed an atomic compare-and-swap, and it needed a way to talk about cache contents. BSWAP is there because network and file formats are big-endian and the CPU is not.",
+          "age": "enduring",
+          "ageWhy": "CMPXCHG is still the integer atomic primitive, later widened to CMPXCHG8B and CMPXCHG16B. BSWAP is still what compilers emit for endian conversion. The cache-invalidate instructions are privileged and dangerous, and they are still the way firmware and kernels flush a cache that software cannot name any other way.",
+          "cites": [{ "doc": "i486", "locator": "Intel 486 Programmer's Reference Manual, new instructions including CMPXCHG, XADD, and BSWAP" }]
+        }
+      ]
+    },
+    {
+      "id": "am386",
+      "name": "Am386",
+      "vendor": "amd",
+      "year": 1991,
+      "line": "386-compatible, static core",
+      "covers": "Am386DX and Am386SX.",
+      "summary": "AMD's clean-room 386, pin compatible with Intel's, after the legal fight over whether AMD's license covered it. This is the start of x86 as a two-vendor architecture rather than an Intel product line.",
+      "changes": [
+        {
+          "id": "am386-license",
+          "kind": "feature",
+          "title": "A second implementation of the same pins and ISA",
+          "what": "The Am386 runs 386 software and fits 386 sockets, including a static core that can stop the clock. It is not an Intel die.",
+          "why": "A second source was in AMD's Intel license history, and the PC market would buy any compatible chip that was cheaper or faster. AMD needed its own design once cloning Intel's masks was closed off.",
+          "age": "enduring",
+          "ageWhy": "The Am386 is retired. The consequence is the rest of this page. Intel does not again own the only implementation. Every later AMD card, and Intel's answers to them, follows from this chip being legal and real.",
+          "versus": {
+            "intel": "Treated the 386 as Intel's. The dispute was about the license, not about a different instruction set.",
+            "amd": "Shipped a compatible CPU with its own circuit design. Static clock control was a real product difference, not just a price cut."
+          },
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1. The architecture manual describes one programming model and does not grant a single implementation. The Am386 is that fact in product form." }]
+        }
+      ]
+    },
+    {
+      "id": "am486",
+      "name": "Am486 and Am5x86",
+      "vendor": "amd",
+      "year": 1993,
+      "line": "486 socket, later a clock-quadrupled 5x86",
+      "covers": "Am486DX and DX2, write-back parts, and the Am5x86-P75 on a 486 socket.",
+      "summary": "AMD stays on the 486 socket while Intel moves the high end to the Pentium. Write-back cache and a 133 MHz 5x86 keep old boards in the market.",
+      "changes": [
+        {
+          "id": "am486-wb",
+          "kind": "feature",
+          "title": "Write-back cache and a 486 sold against a Pentium",
+          "what": "Later Am486 parts use a write-back L1 instead of write-through. The Am5x86 runs a 486-class core at 133 MHz on a 33 MHz bus, with a larger write-back cache, in a 486 socket.",
+          "why": "A huge installed base of 486 boards could not take a Pentium. Write-back cuts bus traffic. A multiplied clock spends transistors on a part the board already fits.",
+          "age": "retired",
+          "ageWhy": "The socket and the 5x86 rating are retired. Write-back caches are enduring. So is the product move: a faster core in last year's socket. AMD's long AM4 and AM5 windows are the grown-up version of the same bet.",
+          "versus": {
+            "intel": "Pushed new systems onto the Pentium and a new socket. Later Intel 486s also gained write-back, but the high end had moved.",
+            "amd": "Competed for the remaining 486 budget and had to use a performance rating because the clock number was no longer the whole product."
+          },
+          "cites": [{ "doc": "i486", "locator": "Intel 486 Programmer's Reference Manual, on-chip cache. Write-back versus write-through is a cache-policy choice on top of that 486 cache architecture." }]
+        }
+      ]
+    },
+    {
+      "id": "pentium",
+      "name": "Pentium",
+      "vendor": "intel",
+      "year": 1993,
+      "line": "Superscalar, 64-bit data bus, 273-pin then 296-pin PGA",
+      "covers": "Pentium 60/66 in Socket 4, then the Socket 5 and Socket 7 parts. MMX is its own card.",
+      "summary": "Two integer pipelines, split caches, and a 64-bit external bus. The name also exists because a court had treated '486' as a number AMD could use. Intel was not going to name this one 586.",
+      "changes": [
+        {
+          "id": "p5-super",
+          "kind": "feature",
+          "title": "Two integer pipelines",
+          "what": "The U and V pipes can complete two simple integer instructions in one clock when the pairing rules allow it. The data bus is 64 bits wide so a burst fills a cache line in a hurry.",
+          "why": "The 486's one-per-clock ceiling was the product problem. A wider bus feeds two pipes and a bigger cache line. The programmer model stays 32-bit.",
+          "age": "mixed",
+          "ageWhy": "Superscalar issue is enduring. The published U/V pairing rules are retired: later cores rename, reorder, and schedule micro-ops instead of pairing x86 instructions in two fixed pipes. The 64-bit bus with a 32-bit ISA is the moment register width and pin width part for good.",
+          "diagram": "widths",
+          "cites": [{ "doc": "pentium", "locator": "Pentium Processor User's Manual, Volume 1 (1993), dual pipeline and external bus" }]
+        },
+        {
+          "id": "p5-cache",
+          "kind": "feature",
+          "title": "Split instruction and data caches",
+          "what": "Eight kilobytes of instruction cache and eight kilobytes of data cache, so fetch and a load do not take turns.",
+          "why": "A unified cache, as on the 486, is a structural stall once two things need it in the same clock.",
+          "age": "enduring",
+          "ageWhy": "Every current Intel and AMD core still splits L1 instruction and data caches. The 8 KB size is long gone. The split is not.",
+          "cites": [{ "doc": "pentium", "locator": "Pentium Processor User's Manual, Volume 1 (1993), on-chip caches" }]
+        },
+        {
+          "id": "p5-branch",
+          "kind": "feature",
+          "title": "Branch prediction",
+          "what": "The Pentium predicts the direction of a branch so the pipeline does not always wait to know which instruction is next.",
+          "why": "Two pipelines make a taken branch more expensive. A small predictor is cheaper than a stall.",
+          "age": "enduring",
+          "ageWhy": "Prediction is now one of the largest structures on the core. The Pentium's predictor is tiny by current standards. The bet, that transistors should be spent guessing control flow, is still the bet.",
+          "cites": [{ "doc": "pentium", "locator": "Pentium Processor User's Manual, Volume 1 (1993), branch prediction" }]
+        },
+        {
+          "id": "p5-cpuid",
+          "kind": "instruction",
+          "title": "CPUID and CMPXCHG8B",
+          "what": "CPUID tells software what the chip is and which features it has. CMPXCHG8B is a 64-bit compare-and-swap. Late 486s had already grown a CPUID leaf; the Pentium makes it the way you tell parts apart.",
+          "why": "A compatible market now had Intel and AMD parts, and steppings, with different errata and features. Software could no longer decide from the name on the box.",
+          "age": "enduring",
+          "ageWhy": "CPUID is how every OS and compiler picks a code path. The leaf space is also where vendor arguments become permanent: each company adds leaves, and software learns to trust features, not brand names. CMPXCHG8B is the 64-bit atomic that 32-bit multiprocessor code depended on.",
+          "cites": [
+            { "doc": "pentium", "locator": "Pentium Processor User's Manual, Volume 1 (1993), CPUID and new instructions" },
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1 (February 2026), CPUID as the feature-discovery mechanism of the current architecture" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ppro",
+      "name": "Pentium Pro",
+      "vendor": "intel",
+      "year": 1995,
+      "line": "Out-of-order P6, on-package L2",
+      "covers": "Pentium Pro and the server boards around Socket 8. The consumer P6 parts are the Pentium II.",
+      "summary": "x86 instructions are decoded into micro-ops, renamed, and executed out of order. This is still how both vendors run x86. The package and the 16-bit performance were the parts that did not survive.",
+      "changes": [
+        {
+          "id": "ppro-ooo",
+          "kind": "feature",
+          "title": "Micro-ops, rename, and out-of-order execution",
+          "what": "The front end decodes x86 into simpler internal operations, renames the architectural registers onto a larger physical file, and executes when data is ready rather than in program order.",
+          "why": "The Pentium's pairing rules could not find enough independent work in messy x86 code. A RISC-like core behind a translator can. PAE, also new here, extends physical addresses to 36 bits so a server can pass 4 GB without a 64-bit ISA.",
+          "age": "enduring",
+          "ageWhy": "Translation to micro-ops and out-of-order execution are how Intel and AMD chips still work. PAE as a 36-bit hack is retired as the way to get a large address, because AMD64 replaced it. The page-table shape PAE introduced is an ancestor of the 64-bit paging the current manuals still specify.",
+          "cites": [
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1, the P6 family, and the paging chapters for PAE" },
+            { "doc": "amd2", "locator": "AMD64 APM Volume 2, revision 3.46, page translation. Long-mode paging is the later form of the PAE lineage." }
+          ]
+        },
+        {
+          "id": "ppro-l2",
+          "kind": "pin",
+          "title": "L2 in the package, on a private bus",
+          "what": "The second-level cache is a separate die in the same ceramic package, on a backside bus that does not share the front-side bus.",
+          "why": "An external cache on the Pentium bus fights with memory traffic. A private bus makes the L2 fast. Putting it in the package avoids a huge on-die SRAM in 1995.",
+          "age": "mixed",
+          "ageWhy": "The dual-cavity package was expensive and was a reason the Pentium Pro missed the consumer market. On-die L2 wins within a few years. The private cache path, invisible to the memory bus, is enduring: it just moved inside the die, and later into the chiplet.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1, Pentium Pro and the P6 cache hierarchy as described in the architecture history" }]
+        },
+        {
+          "id": "ppro-16",
+          "kind": "feature",
+          "title": "16-bit code gets slower",
+          "what": "The core is optimized for 32-bit protected mode. Real-mode and 16-bit protected code, still common in Windows 95, do not get the same speedup.",
+          "why": "Intel aimed the chip at Windows NT and servers. Partial registers and frequent segment reloads, normal in 16-bit code, are expensive once the core is built around 32-bit rename.",
+          "age": "retired",
+          "ageWhy": "As a product failure it worked: the Pentium II has to win back 16-bit performance. The general rule endured. A new mode that makes the previous mode slow will not sell while the previous mode is still the volume OS. Intel hits the same wall again when early Intel 64 on NetBurst is the slow path.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1, the P6 family's place between the Pentium and the Pentium II" }]
+        }
+      ]
+    },
+    {
+      "id": "k5",
+      "name": "AMD K5",
+      "vendor": "amd",
+      "year": 1996,
+      "line": "Out-of-order, Socket 5 and Socket 7",
+      "covers": "K5 PR75 through PR166.",
+      "summary": "AMD's first Pentium-class core, internally a RISC translation of x86, dropped into Intel's socket. It is late, and it matters more as a method than as a product.",
+      "changes": [
+        {
+          "id": "k5-core",
+          "kind": "feature",
+          "title": "A different out-of-order core on Intel's socket",
+          "what": "The K5 translates x86 into internal operations and executes them out of order, on a Pentium socket, with Pentium software compatibility.",
+          "why": "AMD could not license the Pentium microarchitecture. It could license the architecture and the socket, and it already knew from the Am386 that a second implementation was the business.",
+          "age": "mixed",
+          "ageWhy": "The K5 lost on schedule and on clock. The method is the same one the Pentium Pro proved and the one Zen still uses: a translator in front of a wider core. Sharing Intel's socket is the part that ends with the K6 generation. After the K7, AMD boards and Intel boards diverge for good.",
+          "versus": {
+            "intel": "Pentium and Pentium Pro are the performance reference. The socket is Intel's, and Intel is about to leave it.",
+            "amd": "Compatible software, different core, same motherboard. The K5 is the last time AMD's first try at a new core is aimed at Intel's current socket from day one."
+          },
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1. The architecture, not the pipeline, is what a Socket 7 chip has to match. CPUID is how software tells a K5 from a Pentium." }]
+        }
+      ]
+    },
+    {
+      "id": "mmx",
+      "name": "Pentium MMX",
+      "vendor": "intel",
+      "year": 1997,
+      "line": "P55C, Socket 7",
+      "covers": "Desktop Pentium MMX and the mobile parts. The Pentium II also has MMX.",
+      "summary": "The first SIMD in x86. Packed integer operations, and a register file that was borrowed from the floating-point unit because Intel did not want a new architectural state yet.",
+      "changes": [
+        {
+          "id": "mmx-isa",
+          "kind": "instruction",
+          "title": "MMX packed integer, aliased onto x87",
+          "what": "Eight 64-bit MMX registers overlay the x87 stack. Packed adds, multiplies, and saturating arithmetic target codecs and pixels. EMMS empties the x87 tag word so floating-point code can run again.",
+          "why": "Multimedia was the workload a faster integer pipe did not accelerate. A new register file would have been a larger architectural break, and a harder sell to OS context-switch code, than reusing the x87 state the OS already saved.",
+          "age": "mixed",
+          "ageWhy": "SIMD itself is enduring and is the trunk of the width diagram. Aliasing it onto x87 is the dead decision: mixing MMX and floating point is slow, EMMS is a tax, and SSE replaces the model with XMM registers. The MMX opcodes still execute. New code uses XMM or YMM.",
+          "diagram": "simd",
+          "cites": [
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1 (February 2026), MMX programming environment. The alias with x87 is still specified." },
+            { "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, MMX and the note that 64-bit media instructions share the x87 registers" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "Pentium II",
+      "vendor": "intel",
+      "year": 1997,
+      "line": "P6 in a cartridge, Slot 1",
+      "covers": "Pentium II, the first Celerons, and the Xeon Slot 2 parts.",
+      "summary": "The Pentium Pro core, with MMX and with 16-bit performance repaired, in a slot that holds commodity cache chips beside the CPU. The cartridge is a detour. On-die cache comes back before the decade ends.",
+      "changes": [
+        {
+          "id": "p2-slot",
+          "kind": "pin",
+          "title": "Slot 1 replaces the socket",
+          "what": "The CPU and the L2 SRAMs live on a daughtercard. The L2 runs at half the core clock and talks to the core on one side and the old front-side bus on the other. The motherboard connector is a slot, not a PGA socket.",
+          "why": "The Pentium Pro's dual-die package was too expensive for a consumer part, and off-chip burst SRAM was cheap. A card let Intel change the cache size without a new motherboard.",
+          "age": "retired",
+          "ageWhy": "Slot 1 and Slot A are dead package formats. Pentium III Coppermine and Athlon Thunderbird put the L2 on the die and go back to sockets. Cartridges lost because the cache caught up with process technology. The desire to put a private cache next to the core is what on-die L2 and, much later, stacked cache both satisfy.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1, Pentium II in the P6 family history" }]
+        },
+        {
+          "id": "p2-celeron",
+          "kind": "feature",
+          "title": "A cache-less P6, then an on-die cache",
+          "what": "The first Celeron (Covington) is a Pentium II without the L2. Mendocino puts 128 KB of L2 on the die. The brand is the cheap bin.",
+          "why": "Intel needed a price below the Pentium II. Removing the cartridge SRAM did that immediately. It also produced a chip so unbalanced that the next stepping puts a small cache back.",
+          "age": "mixed",
+          "ageWhy": "Selling the core without a cache was a dead product, and overclockers made it famous for the wrong reason. The Celeron name as a cheaper bin endured for many generations. On-die L2, even a small one, is the fix that stuck.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1, the P6 family through the Pentium II" }]
+        }
+      ]
+    },
+    {
+      "id": "k6",
+      "name": "AMD K6",
+      "vendor": "amd",
+      "year": 1997,
+      "line": "NexGen-derived core, Socket 7",
+      "covers": "K6. The K6-2 and K6-III follow on the next card.",
+      "summary": "AMD buys NexGen and fits that core to Socket 7, the socket Intel is leaving. For a few years the inexpensive Pentium motherboard is an AMD platform.",
+      "changes": [
+        {
+          "id": "k6-socket",
+          "kind": "pin",
+          "title": "Stay on Socket 7 after Intel leaves",
+          "what": "The K6 is electrically a Socket 7 CPU with MMX. Intel's new performance parts require Slot 1.",
+          "why": "Motherboard makers and buyers already had Socket 7. AMD did not control a chipset slot the way Intel did, so keeping the old connector was the way to be chosen.",
+          "age": "retired",
+          "ageWhy": "Socket 7 dies. The strategy, stay on a socket the incumbent has abandoned or keep a socket open for years, is one AMD repeats with more discipline on AM4 and AM5. Intel's Slot 1 advantage was real and temporary.",
+          "versus": {
+            "intel": "Uses the slot change to make a Pentium II motherboard incompatible with a Pentium MMX, and with the K6.",
+            "amd": "Treats the abandoned socket as the product opportunity. The core is new. The pins are deliberately old."
+          },
+          "cites": [{ "doc": "pentium", "locator": "Pentium Processor User's Manual, Volume 1, the Socket 7-era bus this chip attaches to. The K6 does not introduce a new programmer model." }]
+        }
+      ]
+    },
+    {
+      "id": "k62",
+      "name": "AMD K6-2",
+      "vendor": "amd",
+      "year": 1998,
+      "line": "3DNow!, Super Socket 7",
+      "covers": "K6-2 and the 1999 K6-III, which adds 256 KB of on-die L2.",
+      "summary": "AMD's answer to floating-point SIMD, a year before Intel's SSE. The bus also finally moves off 66 MHz, because the K6 was starving.",
+      "changes": [
+        {
+          "id": "k62-3dnow",
+          "kind": "instruction",
+          "title": "3DNow! packed single-precision float",
+          "what": "New instructions do packed 32-bit floating point in the MMX registers. Games and geometry are the target. The K6-III later keeps those instructions and adds a full-speed on-die L2 while the motherboard cache becomes an L3.",
+          "why": "MMX had no floating point. SSE was not shipping. A K6 could not win 3D games on integer SIMD alone, and AMD could not wait for Intel's register file.",
+          "age": "retired",
+          "ageWhy": "Intel never implemented 3DNow!. Athlon XP adds SSE beside it. AMD's current architecture manual says 3DNow has been superseded by SSE, and Zen-family cores do not implement the arithmetic. Packed float survived. This encoding did not. A few prefetch opcodes that arrived with 3DNow lived longer than the arithmetic.",
+          "versus": {
+            "intel": "Ships SSE in 1999 with new XMM registers, not an extension of MMX.",
+            "amd": "Ships earlier, into the existing MMX state, and later has to carry both until the earlier one can be deleted."
+          },
+          "cites": [{ "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, section describing multimedia instructions: 3DNow is superseded by SSE. Chapter 5, printed page 239, is the 64-bit media chapter." }]
+        },
+        {
+          "id": "k62-bus",
+          "kind": "pin",
+          "title": "Super Socket 7 and a 100 MHz bus",
+          "what": "The connector stays Socket 7. The bus moves from 66 MHz to 100 MHz on boards built for the K6-2. AMD calls that Super Socket 7.",
+          "why": "A faster core on a 66 MHz Pentium bus spends its time waiting. Intel's Slot 1 bus was not available to AMD.",
+          "age": "retired",
+          "ageWhy": "The connector is retired. Raising the parallel bus clock is the last real win for the Pentium front-side bus on an AMD CPU. The K7 replaces it with a different bus rather than pushing this one further.",
+          "cites": [{ "doc": "pentium", "locator": "Pentium Processor User's Manual, Volume 1, the bus Super Socket 7 extends. The 100 MHz timing is a board and chipset change on that same socket." }]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "Pentium III",
+      "vendor": "intel",
+      "year": 1999,
+      "line": "SSE, then an on-die L2 and a socket",
+      "covers": "Katmai in Slot 1, then Coppermine and Tualatin in a socket. Celeron variants share the cores.",
+      "summary": "SSE gives media code its own registers. The processor serial number gives Intel a privacy scandal. Coppermine ends the cartridge era for Intel.",
+      "changes": [
+        {
+          "id": "p3-sse",
+          "kind": "instruction",
+          "title": "SSE and the XMM registers",
+          "what": "Eight 128-bit XMM registers, not aliased to x87, with packed and scalar single-precision floating point and a new state that the OS must save.",
+          "why": "MMX could not do serious floating point, and 3DNow had shown that games would use a vendor extension if that was all they had. Intel needed a register file that could grow.",
+          "age": "enduring",
+          "ageWhy": "XMM is the register file. SSE2, SSE3, SSSE3, SSE4, AVX, and AVX-512 all widen or enrich it. A 64-bit OS saves this state. Scalar SSE2 became the ABI for floating point. This is the SIMD change that aged well.",
+          "cites": [
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1 (February 2026), SSE programming environment" },
+            { "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, SSE programming model" }
+          ]
+        },
+        {
+          "id": "p3-psn",
+          "kind": "feature",
+          "title": "Processor serial number",
+          "what": "A unique ID readable by software, advertised for identification and asset tracking, and defaulted off after the reaction.",
+          "why": "Intel expected services that wanted to recognize a machine. The feature is a CPUID leaf plus a number, not a new execution resource.",
+          "age": "retired",
+          "ageWhy": "Privacy objections killed it. It is not on later architectures. Identification of a machine moved to platform features and to software, not to a publicly readable CPU serial. A clean example of a feature that was technically small and socially dead.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, CPUID. The serial-number leaf is the historical feature; current CPUID chapters show the feature bits software is actually supposed to use." }]
+        },
+        {
+          "id": "p3-socket",
+          "kind": "pin",
+          "title": "On-die L2, back to a socket",
+          "what": "Coppermine integrates the L2 and uses a flip-chip PGA socket. Slot 1 stops being the performance connector.",
+          "why": "Process technology can finally hold the cache on the CPU die. A cartridge of external SRAM is then only cost and latency.",
+          "age": "enduring",
+          "ageWhy": "On-die L2 stays. Sockets replace slots at both vendors. The specific PGA is retired, but the industry does not go back to a CPU daughtercard as the normal desktop package.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1, Pentium III in the architecture history" }]
+        }
+      ]
+    },
+    {
+      "id": "k7",
+      "name": "AMD Athlon",
+      "vendor": "amd",
+      "year": 1999,
+      "line": "Slot A, then Socket A, EV6 bus",
+      "covers": "Athlon Classic, Thunderbird, and Duron. Athlon XP is the next card.",
+      "summary": "AMD leaves Socket 7 with its own bus, licensed from the Alpha EV6, and a core that can beat the Pentium III. From here on, an Intel motherboard does not take an AMD CPU.",
+      "changes": [
+        {
+          "id": "k7-bus",
+          "kind": "pin",
+          "title": "A point-to-point bus that is not Intel's",
+          "what": "Slot A, and then Socket A, carry a source-synchronous bus derived from DEC's EV6. It is not the Pentium front-side bus. Chipsets are AMD's problem, or a partner's.",
+          "why": "Super Socket 7 had no more headroom, and Intel's P6 bus was not AMD's to use. The Alpha bus was a proven high-speed design AMD could license.",
+          "age": "retired",
+          "ageWhy": "Slot A and Socket A are retired. The bus itself is retired. What lasts is the break: AMD stops riding Intel's connector. HyperTransport on the K8 is the next step, a point-to-point link instead of a shared front-side bus. Intel's equivalent, QuickPath, arrives years later.",
+          "versus": {
+            "intel": "Pentium III still sits on a shared front-side bus and a slot or socket Intel controls.",
+            "amd": "Incompatible pins, compatible instructions, and for the first time a bus chosen because it was faster rather than because it fit an old board."
+          },
+          "cites": [{ "doc": "amd1", "locator": "AMD64 APM Volume 1. The K7 does not change the programmer model; SSE arrives for AMD on the next core. The pin break is why a separate manual tradition starts to matter." }]
+        },
+        {
+          "id": "k7-core",
+          "kind": "feature",
+          "title": "A deeper out-of-order core and enhanced 3DNow",
+          "what": "Three decoders, a deep out-of-order window, and enhanced 3DNow with more single-precision instructions. Thunderbird moves the L2 on die. The Athlon is the first x86 CPU to ship at 1 GHz.",
+          "why": "Beating the Pentium III required more than a Socket 7 core with a faster bus. Floating-point and clock were both behind.",
+          "age": "mixed",
+          "ageWhy": "The K7 core is retired. Enhanced 3DNow dies with the rest of 3DNow. The competitive fact endured: AMD could lead x86 performance, which is what makes the later AMD64 bet credible. On-die L2 on Thunderbird is the same ending Intel reached with Coppermine.",
+          "cites": [{ "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, multimedia section: 3DNow, including the enhanced forms, is the family SSE later replaces" }]
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "Pentium 4",
+      "vendor": "intel",
+      "year": 2000,
+      "line": "NetBurst, Socket 423 then Socket 478",
+      "covers": "Willamette and Northwood. Prescott and Intel 64 are a later card. Xeon NetBurst parts share the core.",
+      "summary": "A very long pipeline built for clock rate, a trace cache of decoded operations, and SSE2. The clock strategy will be abandoned. SSE2 will not.",
+      "changes": [
+        {
+          "id": "p4-netburst",
+          "kind": "feature",
+          "title": "A long pipeline and a trace cache",
+          "what": "Willamette's pipeline is about 20 stages. Already-decoded micro-ops are cached in a trace cache so the long pipe does not restart from x86 bytes after every branch. The product is sold on gigahertz.",
+          "why": "Intel expected process technology to reward clock. A short pipeline, as on the Pentium III, hits a clock ceiling earlier. The trace cache is how a long pipe avoids paying for x86 decode on every trip around a loop.",
+          "age": "retired",
+          "ageWhy": "Prescott stretches this to about 31 stages and loses on performance per watt to the Pentium M, which is a P6 descendant. Core 2 ends NetBurst. The trace cache does not return as the primary instruction cache. Spending the transistor budget on clock instead of on work per clock is the dead strategy. Both vendors still live with the power density this era made obvious.",
+          "diagram": "pipelines",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1, Pentium 4 and NetBurst in the architecture history" }]
+        },
+        {
+          "id": "p4-sse2",
+          "kind": "instruction",
+          "title": "SSE2 packed double and integer",
+          "what": "The XMM registers gain packed double-precision floating point and a full set of packed integer operations, so integer SIMD no longer has to use MMX.",
+          "why": "Scientific code and media code both needed wider, better-typed SIMD. SSE's single-precision-only start was not enough, and MMX still trapped integer SIMD in the x87 state.",
+          "age": "enduring",
+          "ageWhy": "SSE2 is mandatory in the 64-bit ABI. It is the scalar floating-point model compilers use. NetBurst is gone. SSE2 is the part of that chip that justified itself.",
+          "cites": [
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1 (February 2026), SSE2 programming environment" },
+            { "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, SSE2 as part of the application programming model" }
+          ]
+        },
+        {
+          "id": "p4-fsb",
+          "kind": "pin",
+          "title": "A quad-pumped front-side bus",
+          "what": "Socket 423, then Socket 478, carries a 100 or 133 MHz bus that transfers four times per clock, advertised as 400 or 533 MT/s. The memory controller stays in the northbridge.",
+          "why": "A 20-stage core is useless if the bus of the Pentium III feeds it. Quadrupling a conservative clock was how Intel raised bandwidth without a new signaling family.",
+          "age": "retired",
+          "ageWhy": "The AGTL front-side bus is retired. Intel keeps a shared bus through Core 2 and replaces it at Nehalem. AMD had already left this style of bus on the K7 and puts the memory controller on the die with the K8. The bandwidth problem was real. This pin answer was temporary.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1, Pentium 4 system bus in the history of the architecture" }]
+        }
+      ]
+    },
+    {
+      "id": "axp",
+      "name": "AMD Athlon XP",
+      "vendor": "amd",
+      "year": 2001,
+      "line": "Socket A, SSE, model numbers",
+      "covers": "Athlon XP and the later Socket A Durons. Barton adds more L2.",
+      "summary": "The K7 grows SSE, because that is what software is being compiled for, and it grows a performance rating, because the Pentium 4's clock looks higher on a box.",
+      "changes": [
+        {
+          "id": "axp-sse",
+          "kind": "instruction",
+          "title": "SSE joins 3DNow",
+          "what": "Athlon XP implements Intel's SSE as well as 3DNow. Software can ship one SSE code path and run on both brands.",
+          "why": "A vendor extension only helps if compilers and games emit it. SSE won that. AMD implementing SSE is the admission.",
+          "age": "enduring",
+          "ageWhy": "SSE is the common path from here on. 3DNow remains for old games and then disappears. When the two vendors disagree on an encoding, the one compilers adopt is the one that remains. This is that rule, the first time.",
+          "versus": {
+            "intel": "SSE is native. 3DNow is absent.",
+            "amd": "Carries both through the K7 and K8 years, then deletes its own."
+          },
+          "cites": [{ "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, SSE and 3DNow in the media programming overview" }]
+        },
+        {
+          "id": "axp-pr",
+          "kind": "feature",
+          "title": "Model numbers instead of clock",
+          "what": "The part is sold as a performance rating (1800+ and so on) rather than as its real megahertz, which was lower than the Pentium 4 it was meant to match.",
+          "why": "NetBurst won the clock comparison and lost many of the workload comparisons. AMD needed the box to say something other than a smaller number.",
+          "age": "enduring",
+          "ageWhy": "The '+' ratings are retired. Selling a model number that is not the clock is how both vendors name CPUs now. Intel's later abandonment of a gigahertz-first brand is the same lesson, learned after NetBurst.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, CPUID. The rating was a marketing name. The architectural identity of the chip is still the CPUID leaves, not the number on the box." }]
+        }
+      ]
+    },
+    {
+      "id": "k8",
+      "name": "AMD Athlon 64 and Opteron",
+      "vendor": "amd",
+      "year": 2003,
+      "line": "AMD64, on-die memory controller, HyperTransport",
+      "covers": "Opteron, Athlon 64, Athlon 64 X2, Sempron on this core, and the sockets 940, 754, 939, and later AM2.",
+      "summary": "The most important AMD card in the set. Long mode is the 64-bit x86 that the industry actually adopted. The memory controller moves onto the die. Intel's 64-bit plan at the time was Itanium.",
+      "changes": [
+        {
+          "id": "k8-amd64",
+          "kind": "instruction",
+          "title": "Long mode, REX, and eight more registers",
+          "what": "64-bit mode widens the general registers, adds R8 through R15, uses RIP-relative data addressing, and flattens the canonical virtual address. A compatibility sub-mode runs 32-bit and 16-bit protected software. The REX prefix selects the new width and the new registers.",
+          "why": "Servers had hit the 4 GB user limit, and a new 64-bit architecture that did not run x86 (Itanium) was not what the PC software base would move to. AMD extended the encoding instead of replacing it.",
+          "age": "enduring",
+          "ageWhy": "This is the current programming model. Intel implements it as Intel 64. The REX prefix, the extra registers, and RIP-relative addressing are what compilers emit. Canonical-address checks and the unused high bits of virtual addresses are the scars, and they still constrain software.",
+          "diagram": "registers",
+          "versus": {
+            "intel": "Itanium is the 64-bit strategy in 2003. Intel 64 arrives on later Pentium 4s and is compatible with AMD's long mode.",
+            "amd": "Defines the mode. Volume 1 of the AMD64 manual is still the application-level description of it."
+          },
+          "cites": [
+            { "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, section 1.2.1 Long Mode, printed page 7. RIP-relative addressing, printed page 18. REX prefixes in that same section." },
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1 (February 2026), Intel 64 programming environment" }
+          ]
+        },
+        {
+          "id": "k8-imc",
+          "kind": "pin",
+          "title": "Memory controller on the die, HyperTransport off the die",
+          "what": "DRAM pins leave the northbridge and attach to the CPU. Other CPUs and the chipset connect with HyperTransport, a point-to-point link, instead of a shared front-side bus. Multi-socket Opteron is the design center.",
+          "why": "The northbridge hop was a large part of memory latency, and a shared bus does not scale to several sockets. AMD needed a server chip that could be glued together without Intel's chipset.",
+          "age": "enduring",
+          "ageWhy": "Every current Intel and AMD PC CPU has the memory controller on the processor. Intel gets there with Nehalem in 2008. HyperTransport as a protocol is retired on current AMD parts in favor of Infinity Fabric, but the pin-level fact, point-to-point links plus local DRAM, stayed. The shared front-side bus did not.",
+          "diagram": "splitfork",
+          "versus": {
+            "intel": "Through Core 2, memory is still behind a northbridge on a shared bus.",
+            "amd": "From 2003, the CPU owns DRAM and the chipset is an I/O peer."
+          },
+          "cites": [{ "doc": "amd2", "locator": "AMD64 APM Volume 2, revision 3.46, system programming overview. The manual specifies the programming consequence: memory type, ordering, and multi-processor state, which the on-die controller made the CPU's problem." }]
+        },
+        {
+          "id": "k8-nx",
+          "kind": "feature",
+          "title": "The no-execute bit in the page table",
+          "what": "A page can be marked non-executable. AMD ships this with Opteron. Operating systems use it to stop data from being run as code.",
+          "why": "Buffer overflows that jump to injected data were the dominant exploit class. A page-table bit is a small architectural change with a large software effect, and it needs OS support to matter.",
+          "age": "enduring",
+          "ageWhy": "NX, Intel's XD, is on by default in current operating systems. Early Intel 64 parts did not all have it; Intel added the execute-disable bit on later Pentium 4 steppings. The bit aged better than almost any other security feature in this guide because software actually turned it on.",
+          "versus": {
+            "intel": "Execute Disable arrives after AMD's NX, on later NetBurst steppings, and then becomes ordinary.",
+            "amd": "Ships the bit with the first AMD64 parts."
+          },
+          "cites": [{ "doc": "amd2", "locator": "AMD64 APM Volume 2, revision 3.46, page translation and the no-execute protection" }]
+        }
+      ]
+    },
+    {
+      "id": "pm",
+      "name": "Pentium M",
+      "vendor": "intel",
+      "year": 2003,
+      "line": "Mobile P6 descendant, Socket 479",
+      "covers": "Banias and Dothan. The Core Duo is the dual-core follow-on. This is not a Pentium 4.",
+      "summary": "Intel's laptop chip goes back to the P6 family, shortens the pipeline relative to NetBurst, and spends transistors on not wasting power. Core 2, which replaces the Pentium 4 on the desktop, descends from this chip.",
+      "changes": [
+        {
+          "id": "pm-core",
+          "kind": "feature",
+          "title": "A short pipe and micro-op fusion",
+          "what": "Banias is a P6-derived core with a much shorter pipeline than the Pentium 4, micro-op fusion that glues a load and an operation back together, and aggressive clock gating.",
+          "why": "A laptop cannot afford Prescott's power, and the Pentium 4's performance per watt was the wrong optimization. The P6 core had been left for dead too early.",
+          "age": "enduring",
+          "ageWhy": "The microarchitecture of current Intel client cores traces to this reversal, not to NetBurst. Fusion and decode tricks are still front-end tools. The specific Socket 479 pinout is retired. The product lesson, that the mobile chip can become the architecture, is how Intel gets out of NetBurst.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1, the P6 family and its later mobile descendants as distinct from NetBurst" }]
+        }
+      ]
+    },
+    {
+      "id": "prescott",
+      "name": "Pentium 4 Prescott",
+      "vendor": "intel",
+      "year": 2004,
+      "line": "NetBurst, Intel 64, SSE3, LGA 775",
+      "covers": "Prescott desktop and the first Intel 64 Pentium 4 and Xeon parts. The 6xx series adds the execute-disable bit more widely.",
+      "summary": "Intel adopts AMD's 64-bit mode without adopting AMD's pipeline or memory controller. SSE3 arrives. The pipeline gets longer and hotter. This is the end of the clock-first road, not the start of Intel's 64-bit success.",
+      "changes": [
+        {
+          "id": "p4e-intel64",
+          "kind": "instruction",
+          "title": "Intel 64 on a NetBurst core",
+          "what": "Prescott steppings add the 64-bit mode compatible with AMD64. Early parts are a weak implementation: 64-bit code is not the fast path, and the execute-disable bit is not universal until later steppings.",
+          "why": "Opteron made a 64-bit x86 server market that Itanium was not capturing. Intel needed the mode in Xeon more than it needed to love the origin of the mode.",
+          "age": "mixed",
+          "ageWhy": "Intel 64 is enduring. Doing it first on NetBurst was a poor host: the core was about to be cancelled, and the serious Intel implementation is Core 2 and then Nehalem. The lag on NX is a small example of a larger pattern. When Intel adopts an AMD feature, the first silicon is not always the complete one.",
+          "versus": {
+            "intel": "Compatible long mode, bolted onto a pipeline that was designed for 32-bit clock rate.",
+            "amd": "Long mode on a core designed for it, with the memory controller and NX from the start."
+          },
+          "cites": [
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1 (February 2026), Intel 64 architecture" },
+            { "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, section 1.2.1, the mode Intel's manuals now also specify" }
+          ]
+        },
+        {
+          "id": "p4e-sse3",
+          "kind": "instruction",
+          "title": "SSE3, including MONITOR and MWAIT",
+          "what": "SSE3 adds horizontal adds and a few shuffle fixes. MONITOR and MWAIT let a thread wait on a cache line without a spin loop.",
+          "why": "Hyper-Threading and power needed a cheaper idle than a pause loop. Horizontal adds were a compiler request for the awkward SSE data layout.",
+          "age": "mixed",
+          "ageWhy": "MWAIT, and its later extensions for deeper idle, is enduring: operating systems use it to halt a core. Horizontal add is niche. SSE3 as a required baseline is real in 64-bit software, but it is a small addition next to SSE2.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, SSE3 and the MONITOR/MWAIT description in the programming model" }]
+        }
+      ]
+    },
+    {
+      "id": "core2",
+      "name": "Core 2",
+      "vendor": "intel",
+      "year": 2006,
+      "line": "Wide P6 descendant, shared L2, LGA 775",
+      "covers": "Conroe, Merom, Woodcrest, and the Penryn shrink with SSE4.1. Quad-core parts are two dice in one package.",
+      "summary": "NetBurst is cancelled in product terms. The desktop inherits the Pentium M's family, widened, with a shared last-level cache and a front end that fuses compares and branches.",
+      "changes": [
+        {
+          "id": "c2-ipc",
+          "kind": "feature",
+          "title": "Four-wide decode, macro-fusion, shared L2",
+          "what": "The core can decode four x86 instructions, fuse a compare and a branch into one micro-op, and share a large L2 between two cores on the die. The bus is still the front-side bus. The memory controller is still outside.",
+          "why": "Performance per clock and per watt had beaten clock as the selling point, and two cores needed a cache policy that did not snoop a slow bus for every shared line.",
+          "age": "enduring",
+          "ageWhy": "Macro-fusion and a shared last-level cache are still design tools at both vendors, in more elaborate forms. The front-side bus under this excellent core is the part that is already obsolete, which Nehalem fixes. Quad-core as two chips in a package is a preview of later chiplet and multi-die products, done here because one die could not yet hold four of these cores cheaply.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, section 2.1, Core 2 and the end of the NetBurst product line in the architecture history" }]
+        },
+        {
+          "id": "c2-ssse3",
+          "kind": "instruction",
+          "title": "SSSE3 and, on Penryn, SSE4.1",
+          "what": "SSSE3 adds PSHUFB and a set of packed fixes compilers actually wanted. Penryn adds SSE4.1: better blends, min and max, and dot-product style operations.",
+          "why": "XMM code was full of awkward shuffle sequences. Each generation of SSE was now a compiler-driven cleanup as much as a new capability.",
+          "age": "enduring",
+          "ageWhy": "PSHUFB in particular is still a workhorse. SSE4.1 is a normal baseline for current desktop software. These are small instructions that aged well because they removed instruction soup rather than inventing a new programming model.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, SSSE3 and SSE4.1 in the SIMD chapters" }]
+        }
+      ]
+    },
+    {
+      "id": "k10",
+      "name": "AMD Phenom",
+      "vendor": "amd",
+      "year": 2007,
+      "line": "K10, native quad-core, shared L3, Socket AM2+",
+      "covers": "Phenom and Phenom II, Athlon on this core, and Opteron Barcelona and Istanbul. The early TLB erratum is part of the story.",
+      "summary": "AMD's answer to Core 2: four cores on one die, a shared L3, and HyperTransport 3. The instruction-set split of this generation is SSE4a, which only AMD shipped.",
+      "changes": [
+        {
+          "id": "k10-native",
+          "kind": "feature",
+          "title": "Native quad-core and a shared L3",
+          "what": "Barcelona puts four cores and a shared L3 on one die, with HyperTransport 3 off-chip. An early stepping has a TLB bug that BIOS workarounds fix at a performance cost.",
+          "why": "Core 2 quad was two dice. A native quad and a shared cache were how AMD expected to win back the server and desktop comparison.",
+          "age": "mixed",
+          "ageWhy": "Shared L3 is enduring. The K10 core loses the performance comparison to Core 2 and then Nehalem, and the TLB erratum damages the launch. Native multi-core is the right call and is how both vendors build chips until chiplets reopen the multi-die question for yield, not for lack of a cache.",
+          "versus": {
+            "intel": "Core 2 still uses an external memory controller and a shared front-side bus. Quad-core is a multi-chip module.",
+            "amd": "Still ahead on the system architecture from the K8, and behind on the core. Phenom is that mismatch in one product."
+          },
+          "cites": [{ "doc": "amd2", "locator": "AMD64 APM Volume 2, revision 3.46, multi-processor and cache-coherency programming. The shared L3 does not change the architecture; it changes which core has the line." }]
+        },
+        {
+          "id": "k10-sse4a",
+          "kind": "instruction",
+          "title": "SSE4a and POPCNT, not Intel's SSE4",
+          "what": "Barcelona adds POPCNT and a small set called SSE4a (EXTRQ, INSERTQ, MOVNTSD, MOVNTSS). It does not implement Intel's SSE4.1.",
+          "why": "AMD needed bit and streaming operations and did not wait for, or adopt, Intel's SSE4 encoding.",
+          "age": "mixed",
+          "ageWhy": "POPCNT is enduring and Intel ships it too, in SSE4.2 on Nehalem. SSE4a is retired in practice: Intel never implements it, and compilers do not require it. It is 3DNow's lesson again, on a smaller scale. Align with the encoding software already uses, or accept a dead extension.",
+          "versus": {
+            "intel": "SSE4.1 on Penryn, then SSE4.2 on Nehalem. No SSE4a.",
+            "amd": "SSE4a now, SSE4.1 and 4.2 later, on Bulldozer-family and Zen cores."
+          },
+          "cites": [{ "doc": "amd3", "locator": "AMD64 APM Volume 3 (24594, revision 3.36), the instruction reference for POPCNT and the SSE4a operations" }]
+        }
+      ]
+    },
+    {
+      "id": "nhm",
+      "name": "Intel Nehalem",
+      "vendor": "intel",
+      "year": 2008,
+      "line": "On-die memory controller, QuickPath, Hyper-Threading returns",
+      "covers": "Nehalem and Westmere Xeon, Core i7 on LGA 1366, and Lynnfield on LGA 1156. Westmere is the 32 nm shrink and adds AES-NI.",
+      "summary": "Intel adopts the system architecture AMD shipped in 2003, and brings simultaneous multithreading back. The front-side bus era ends.",
+      "changes": [
+        {
+          "id": "nhm-imc",
+          "kind": "pin",
+          "title": "The memory controller moves on die",
+          "what": "DDR3 pins attach to the CPU. Multi-socket parts use QuickPath between CPUs. Desktop Lynnfield uses DMI to the chipset instead of QuickPath, but the memory controller is on the CPU either way. The old northbridge memory role is over.",
+          "why": "Core 2's external memory controller and shared bus were the scaling limit once four and eight cores were the product. AMD had spent five years demonstrating the latency win.",
+          "age": "enduring",
+          "ageWhy": "Integrated memory controllers stay at both vendors. QuickPath itself is replaced by UPI on later Xeons. The shared front-side bus does not return. This is the generation where Intel's pins and AMD's pins tell the same system story again, on incompatible connectors.",
+          "versus": {
+            "intel": "Arrives here in 2008, five years after Opteron.",
+            "amd": "Already on its second generation of on-die memory controllers when Nehalem launches."
+          },
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, memory-type and ordering model. The programming manual does not name QuickPath; it specifies the memory behavior the on-die controller has to implement." }]
+        },
+        {
+          "id": "nhm-ht",
+          "kind": "feature",
+          "title": "Hyper-Threading returns",
+          "what": "Two architectural threads share one core's execution resources, as on late Pentium 4s, and unlike Core 2, which was one thread per core.",
+          "why": "The core can do more work than one thread's cache misses and branches keep fed. A second thread uses otherwise idle slots. Power and die area were now able to afford the duplicated architectural state.",
+          "age": "enduring",
+          "ageWhy": "Intel keeps SMT on most performance cores after this, until Arrow Lake desktop ships without it. AMD adds SMT with Zen and still has it. The feature is not free: operating systems have to know which threads share a core, and some workloads prefer it off. It has lasted because the average server and desktop mix benefits.",
+          "versus": {
+            "intel": "SMT on Nehalem and most later Core and Xeon parts. Off again on Arrow Lake desktop.",
+            "amd": "No SMT on K10. SMT from Zen onward."
+          },
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, Hyper-Threading in the programming model: two logical processors, shared execution resources" }]
+        },
+        {
+          "id": "nhm-sse42",
+          "kind": "instruction",
+          "title": "SSE4.2 and POPCNT",
+          "what": "String and text instructions, a CRC, and POPCNT. Westmere adds AES-NI and PCLMULQDQ.",
+          "why": "XML and packet processing were real server workloads, and a population count is a primitive compilers and bitsets want. AES in hardware is both faster and less leaky than a software table walk.",
+          "age": "enduring",
+          "ageWhy": "POPCNT, CRC32, and AES-NI are ordinary in current software. The more exotic SSE4.2 string instructions are niche. AES-NI aged especially well: it is the default for TLS on both vendors, and AMD implements the same instructions.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, SSE4.2 and AES-NI" }]
+        }
+      ]
+    },
+    {
+      "id": "snb",
+      "name": "Intel Sandy Bridge",
+      "vendor": "intel",
+      "year": 2011,
+      "line": "AVX, ring bus, on-die GPU, LGA 1155",
+      "covers": "Sandy Bridge and Ivy Bridge. The desktop and mobile Core parts, and the Xeon E3 of that generation.",
+      "summary": "AVX and the VEX encoding modernize SSE. A ring connects cores, cache slices, and a GPU that is now in the same die as the CPU on mainstream parts.",
+      "changes": [
+        {
+          "id": "snb-avx",
+          "kind": "instruction",
+          "title": "AVX, VEX, and 256-bit YMM",
+          "what": "VEX-encoded instructions take three operands, so the destination need not overwrite a source. YMM registers are 256 bits. The upper 128 bits are new architectural state. Mixing legacy SSE with dirty upper bits is expensive on this core.",
+          "why": "SSE's two-operand form spent instructions on copies. 256 bits doubles the floating-point throughput the compilers can see. A new encoding was the only clean way to add the third operand and the wider registers.",
+          "age": "enduring",
+          "ageWhy": "AVX is the coding style of current floating-point kernels on both vendors. The dirty-upper penalty is the scar: software still issues VZEROUPPER. Later Intel cores reduced the penalty. They did not make the software habit unnecessary. AMD's AVX implementation arrives the same year, on Bulldozer, with its own encoding side paths.",
+          "cites": [
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1 (February 2026), AVX and the VEX prefix" },
+            { "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, AVX programming model" }
+          ]
+        },
+        {
+          "id": "snb-gpu",
+          "kind": "feature",
+          "title": "The GPU shares the die and the last-level cache",
+          "what": "Mainstream parts include a GPU. Cores, GPU, and cache slices sit on an on-die ring. A last-level cache is sliced and distributed rather than being one block next to one core.",
+          "why": "A separate chipset GPU was the volume graphics solution and a whole chip Intel wanted to absorb. More cores also needed a cache interconnect that was not a single bus.",
+          "age": "enduring",
+          "ageWhy": "On-die graphics remain the mainstream client configuration at both vendors, even when a discrete GPU is present. The simple ring does not scale forever: Intel's later server chips move to a mesh. Sliced last-level cache stays. AMD's Llano APU, the same year, is the competing integration, with a different GPU and a weaker CPU.",
+          "versus": {
+            "intel": "GPU in the client die from Sandy Bridge on, for the parts that are not the F-suffix or a Xeon.",
+            "amd": "An APU line with a strong GPU beside a smaller CPU line that often has no GPU. Zen 4 later puts a small GPU on ordinary desktop parts too."
+          },
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, the processor programming environment. The ring and the GPU are microarchitecture; the manual is what software can rely on, which is the coherent memory those share." }]
+        }
+      ]
+    },
+    {
+      "id": "bd",
+      "name": "AMD Bulldozer",
+      "vendor": "amd",
+      "year": 2011,
+      "line": "Shared floating-point module, AM3+",
+      "covers": "Bulldozer, Piledriver, Steamroller, and Excavator. FX desktop parts and Opteron of that family. Excavator is the last, in Carrizo APUs.",
+      "summary": "Two integer cores share one floating-point unit, with AVX and with AMD-only XOP and FMA4. The module raises core count and loses single-thread and games. Zen is the rejection of this design.",
+      "changes": [
+        {
+          "id": "bd-module",
+          "kind": "feature",
+          "title": "Two cores, one floating-point unit",
+          "what": "A module has two integer pipelines and one shared FPU and decoder front. AMD counts each integer pipe as a core. The desktop socket is AM3+.",
+          "why": "Server throughput per square millimeter was the target. Duplicating the FPU for every integer core looked wasteful if the workload was integer.",
+          "age": "retired",
+          "ageWhy": "The module is a dead microarchitecture. Desktop and game workloads needed the FPU and a strong single thread, and Windows did not always schedule the module well. Zen goes back to a full core with SMT. Sharing a floating-point unit between two advertised cores did not return.",
+          "diagram": "pipelines",
+          "versus": {
+            "intel": "Sandy Bridge gives each core a full AVX unit and SMT.",
+            "amd": "Spends the area on more integer cores and a shared 256-bit FPU. The product loses the comparison Bulldozer was built for."
+          },
+          "cites": [{ "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, AVX and floating-point models. The manual specifies the instructions, not the shared pipe. The sharing is why a Bulldozer 'core' is not the same resource as a Zen core." }]
+        },
+        {
+          "id": "bd-xop",
+          "kind": "instruction",
+          "title": "XOP and FMA4 lose to FMA3",
+          "what": "Bulldozer adds XOP and four-operand FMA4. Piledriver adds Intel's three-operand FMA3 as well. Zen keeps FMA3 and drops XOP and FMA4.",
+          "why": "AMD specified a fused multiply-add before Intel shipped one, and specified a different encoding. Compiler vendors and Intel then settled on FMA3.",
+          "age": "retired",
+          "ageWhy": "XOP and FMA4 are dead. FMA3 is enduring and is part of AVX2-era code on both vendors. Specifying the instruction first did not make the encoding the standard. This is the sharpest instruction-set split of the 2010s, and it resolved by AMD moving to Intel's form.",
+          "versus": {
+            "intel": "FMA3 ships with Haswell in 2013 and becomes the baseline.",
+            "amd": "Carries FMA4 from 2011 and FMA3 from Piledriver, then deletes FMA4 when Zen no longer needs to run those binaries on new cores."
+          },
+          "cites": [
+            { "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, FMA in the AVX programming model" },
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1, FMA as specified for Intel 64" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hsw",
+      "name": "Intel Haswell",
+      "vendor": "intel",
+      "year": 2013,
+      "line": "AVX2, FMA, TSX, LGA 1150",
+      "covers": "Haswell and Broadwell. Desktop, mobile, and the Xeon E5 v3 parts of that core.",
+      "summary": "AVX2 makes integer SIMD 256 bits wide and FMA3 arrives. Transactional memory arrives too, and then spends a decade being turned off. A fully integrated voltage regulator is a power experiment that Skylake reverses.",
+      "changes": [
+        {
+          "id": "hsw-avx2",
+          "kind": "instruction",
+          "title": "AVX2 and FMA3",
+          "what": "Integer SIMD widens to 256 bits. FMA3 does a fused multiply-add with a single rounding. Gather instructions load sparse vector elements.",
+          "why": "Floating-point AVX had left integer SIMD behind, and HPC and games both wanted FMA. Gather is for the loops SIMD otherwise cannot digest.",
+          "age": "enduring",
+          "ageWhy": "AVX2 plus FMA is the practical desktop and laptop SIMD baseline in 2026 on both vendors, including the Intel client parts that do not have AVX-512. Gather is more mixed: it exists, and it is often slower than the compiler's careful scalar fallback, so it is not the unqualified win the encoding suggested.",
+          "cites": [
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1 (February 2026), AVX2 and FMA" },
+            { "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, AVX2 programming" }
+          ]
+        },
+        {
+          "id": "hsw-tsx",
+          "kind": "instruction",
+          "title": "Transactional memory that software cannot rely on",
+          "what": "TSX lets a thread speculate through a locked region and abort if another thread conflicts. Restricted transactional memory was the more deployable subset.",
+          "why": "Lock elision is a real scalability problem. Hardware transactions were the research answer, and Haswell was the product trial.",
+          "age": "retired",
+          "ageWhy": "Errata, microcode that disables TSX, and the TAA side channel removed it from the set of things software can ship on. The opcodes linger. A current program that needs atomicity uses locks or the older CMPXCHG family. Transactional memory as an x86 feature did not age into the baseline.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, TSX in the instruction-set architecture. Presence in the manual is not the same as availability on a given CPUID leaf." }]
+        },
+        {
+          "id": "hsw-fivr",
+          "kind": "feature",
+          "title": "The voltage regulator moves on die",
+          "what": "Haswell's fully integrated voltage regulator puts per-rail regulation in the package. Skylake moves the main regulators back to the motherboard.",
+          "why": "Finer and faster voltage control, and a simpler motherboard, were the goal. On-die conversion has a power and heat cost.",
+          "age": "mixed",
+          "ageWhy": "As a Haswell-only integration it was reversed. Pieces of on-package power delivery return in later Intel client parts. It is a reminder that not every integration sticks the first time, which the 80186's peripherals and the Pentium Pro's package also showed.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1. Power-delivery integration is not an architectural feature; the manual's performance-monitoring and power chapters are what software can see of the same era's power controls." }]
+        }
+      ]
+    },
+    {
+      "id": "skl",
+      "name": "Intel Skylake",
+      "vendor": "intel",
+      "year": 2015,
+      "line": "14 nm client core that stays for years, LGA 1151",
+      "covers": "Skylake and the Kaby Lake, Coffee Lake, Comet Lake, and Rocket Lake client derivatives. Cascade Lake and Cooper Lake are the server line's long tail. MPX and SGX are the new architectural bets.",
+      "summary": "A strong core that then has to last, because the next process does not arrive on time. Two new security-shaped instruction sets, MPX and SGX, do not become part of the baseline.",
+      "changes": [
+        {
+          "id": "skl-long",
+          "kind": "feature",
+          "title": "One core, many product names",
+          "what": "Skylake is a 14 nm six-wide-class core with a refined cache and a new platform, LGA 1151. Later client generations through Comet Lake keep this microarchitecture and raise clocks, core counts, or both. Rocket Lake is a different core on the same 14 nm era's tail.",
+          "why": "Intel's 10 nm process slips. The product line still has to refresh every year. A derivative is what you ship when the new process is not ready.",
+          "age": "mixed",
+          "ageWhy": "The core was genuinely good, which is why it could be stretched. The stretch itself is the lesson that aged into Intel's reputation and into AMD's opening: Zen arrives in 2017 against a core that is no longer new. Socket 1151 lasts longer than most Intel sockets and then breaks anyway between generations. Longevity here was an accident of process delay, not a promise.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1 (February 2026), which still documents the programming model this long generation froze in place" }]
+        },
+        {
+          "id": "skl-mpx",
+          "kind": "instruction",
+          "title": "Memory protection extensions",
+          "what": "MPX adds bounds registers and instructions so a compiler can check pointer ranges in hardware.",
+          "why": "Spatial memory safety was the class of bugs compilers wanted hardware to cheapen. Intel provided an ISA instead of asking software to use a purely compiler-based sanitizer.",
+          "age": "retired",
+          "ageWhy": "Compilers dropped it. Later Intel cores removed it. The checks were not cheaper or simpler than software, and the interaction with other memory features was messy. Bounds hardware as specified here is a dead feature. The problem it named is still open, and current answers are mostly software and, on other architectures, different hardware.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, Intel MPX. Treat the chapter as history of an encoding, and check CPUID before using it." }]
+        },
+        {
+          "id": "skl-sgx",
+          "kind": "feature",
+          "title": "Software Guard Extensions",
+          "what": "SGX runs a user enclave whose memory the operating system is not supposed to be able to read. Attestation tells a remote party the enclave is real.",
+          "why": "Cloud customers wanted computation that the host could not see. A CPU feature was Intel's answer.",
+          "age": "retired",
+          "ageWhy": "Client SGX is deprecated and removed on later generations. Side channels and attestation complexity kept it out of ordinary applications. Server confidential computing continued, with TDX as a later Intel approach and AMD SEV as the competing one. Enclaves as a mainstream client feature did not last.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, SGX in the system programming model. Availability is a CPUID and a product decision, not a guarantee of the architecture chapter." }]
+        }
+      ]
+    },
+    {
+      "id": "zen",
+      "name": "AMD Zen",
+      "vendor": "amd",
+      "year": 2017,
+      "line": "New core, SMT, AM4",
+      "covers": "Ryzen 1000, Threadripper, and EPYC Naples. Zen+ (Ryzen 2000) is the refresh. Raven Ridge adds the Vega APU.",
+      "summary": "AMD replaces Bulldozer with a conventional wide core, two-way SMT, and a 4-core complex that shares an L3. AM4 is the socket. EPYC brings secure encrypted virtualization.",
+      "changes": [
+        {
+          "id": "zen-core",
+          "kind": "feature",
+          "title": "A full core again, with a CCX boundary",
+          "what": "Each core has its own floating-point unit and two threads. Four cores form a core complex with a shared L3. An eight-core die has two complexes, and traffic between them is slower than traffic inside one.",
+          "why": "Bulldozer had lost single-thread performance. A recognizable out-of-order core was how AMD got back into the comparison with Skylake. The complex was how a shared cache stayed small enough to build.",
+          "age": "mixed",
+          "ageWhy": "The core family and SMT are enduring: Zen 2 through Zen 5 are this lineage. The 4-core complex with a latency cliff is the part Zen 3 repairs by unifying eight cores on one cache. Software and the OS scheduler spent years learning that 'eight cores' on Zen 1 and Zen 2 were not eight equally close cores.",
+          "versus": {
+            "intel": "Still selling Skylake derivatives on 14 nm, with the lead in single-thread and the process lead about to be contested.",
+            "amd": "Back in the performance conversation, on a socket AMD said it would keep."
+          },
+          "cites": [{ "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25. Zen does not require a new application ISA to be a new core. SMT's architectural state is the same model Nehalem already forced operating systems to understand." }]
+        },
+        {
+          "id": "zen-sev",
+          "kind": "feature",
+          "title": "SEV on EPYC",
+          "what": "Secure Encrypted Virtualization encrypts a virtual machine's memory with a key the hypervisor does not hold. It ships on EPYC Naples, not as a desktop Ryzen feature.",
+          "why": "Cloud tenants did not want the host operator to be able to read guest memory. AMD's answer is at virtual-machine granularity rather than Intel's SGX enclave.",
+          "age": "current",
+          "ageWhy": "SEV and its later SNP form are current in cloud EPYC. They are niche on a home PC, where they are not the product. Confidential computing stuck as a server feature at both vendors, which SGX as a client enclave did not. It is too early, and too dependent on the cloud vendors, to call the specific mechanism permanent.",
+          "versus": {
+            "intel": "SGX enclaves, later TDX for virtual machines.",
+            "amd": "SEV from the first EPYC, aimed at whole guests."
+          },
+          "cites": [{ "doc": "amd2", "locator": "AMD64 APM Volume 2, revision 3.46, secure nested paging and the SEV system-programming sections" }]
+        }
+      ]
+    },
+    {
+      "id": "icl",
+      "name": "Intel Ice Lake and Tiger Lake",
+      "vendor": "intel",
+      "year": 2019,
+      "line": "Sunny Cove, AVX-512 on client, 10 nm",
+      "covers": "Ice Lake laptops, Tiger Lake laptops, and the Ice Lake Xeon server parts. Not a desktop socket generation.",
+      "summary": "The first real post-Skylake client core, and the generation that puts AVX-512 in a laptop. That second choice will be undone two years later.",
+      "changes": [
+        {
+          "id": "icl-avx512",
+          "kind": "instruction",
+          "title": "AVX-512 reaches client laptops",
+          "what": "Ice Lake and Tiger Lake execute AVX-512, with the 512-bit ZMM state and the opmask registers, in a mobile part. Server Xeon already had AVX-512 from Skylake-SP in 2017.",
+          "why": "Intel wanted one vector ISA from laptop to server, and Sunny Cove had the width to make 512-bit operations real.",
+          "age": "mixed",
+          "ageWhy": "AVX-512 remains on Intel server chips and becomes a sustained AMD client and server feature from Zen 4. On Intel client it is retired: Alder Lake turns it off because the efficiency cores do not have it, and a process cannot have two different vector ISAs. Software that specialized for Tiger Lake had to grow a second path. The widest encoding in the architecture is the one the two vendors do not currently agree to offer on every client core.",
+          "diagram": "simd",
+          "versus": {
+            "intel": "On in some 2019–2020 laptops, off on Alder Lake and later client parts, still on Xeon.",
+            "amd": "Not on Zen 1 through Zen 3. On from Zen 4, including desktop Ryzen."
+          },
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1 (February 2026), AVX-512 and the opmask state. CPUID, not the chapter title, tells you whether a given client chip implements it." }]
+        },
+        {
+          "id": "icl-core",
+          "kind": "feature",
+          "title": "Sunny Cove after the 14 nm stretch",
+          "what": "A wider core than Skylake, with a larger cache and a 10 nm process, first in laptops rather than on the desktop.",
+          "why": "The Skylake derivatives had run out of credibility. The new process was finally yielding enough for a mobile product.",
+          "age": "enduring",
+          "ageWhy": "The Sunny Cove line continues through Golden Cove and later P-cores. Shipping it first as a laptop part repeats the Pentium M lesson: the new core shows up where power matters, and the desktop follows. The 10 nm delay itself is not an architectural feature, but it is why this core arrives years after it was first promised.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, the current Intel 64 programming model this core implements" }]
+        }
+      ]
+    },
+    {
+      "id": "zen2",
+      "name": "AMD Zen 2",
+      "vendor": "amd",
+      "year": 2019,
+      "line": "Chiplet CPU dies plus an I/O die, AM4",
+      "covers": "Ryzen 3000 desktop, Threadripper 3000, EPYC Rome, and the Renoir APUs.",
+      "summary": "The compute dies and the I/O die are different pieces of silicon in one package. Yield, cost, and the freedom to build the I/O on an older process are the reasons. Intel's client chips follow this direction a few years later with tiles.",
+      "changes": [
+        {
+          "id": "z2-chiplet",
+          "kind": "pin",
+          "title": "The package becomes a multi-die system",
+          "what": "Up to two CPU chiplets, each a pair of four-core complexes, sit beside an I/O die that holds the memory controller and the external links. The motherboard still sees one AM4 CPU. Software sees the NUMA-like distance between chiplets.",
+          "why": "A large monolithic 7 nm die is expensive when a defect kills it. The I/O circuits do not need the newest process. Splitting them raises the number of working CPUs per wafer.",
+          "age": "enduring",
+          "ageWhy": "AMD keeps chiplets through Zen 5. Intel's Meteor Lake, Arrow Lake, and Panther Lake are tiled for the same yield and process reasons. The programming cost is enduring too: topology now matters inside one socket, which the OS and games had to learn. 'One socket, one uniform latency' was a temporary property of monolithic dies.",
+          "versus": {
+            "intel": "Still monolithic on the client desktop in 2019. Tiles arrive with Meteor Lake in 2023.",
+            "amd": "Chiplet desktop and server from Zen 2 on. APUs stay more integrated when the GPU is the point."
+          },
+          "cites": [{ "doc": "amd2", "locator": "AMD64 APM Volume 2, revision 3.46, multi-processor topology and memory. The chiplet boundary is not a new instruction. It is a topology the firmware describes and the OS is supposed to honor." }]
+        }
+      ]
+    },
+    {
+      "id": "zen3",
+      "name": "AMD Zen 3",
+      "vendor": "amd",
+      "year": 2020,
+      "line": "Unified 8-core complex, AM4",
+      "covers": "Ryzen 5000, EPYC Milan, and the 2022 5800X3D, which adds stacked cache. AM4 is still the socket.",
+      "summary": "The change that made Zen the default recommendation in games as well as in compiles: eight cores share one L3, so the old complex boundary is gone. Stacked cache starts here, on a late Zen 3 part.",
+      "changes": [
+        {
+          "id": "z3-ccx",
+          "kind": "feature",
+          "title": "Eight cores, one L3",
+          "what": "A core complex grows from four cores to eight, with one shared 32 MB L3 on the desktop chiplet. A thread no longer pays a die-internal hop to reach half of an eight-core chiplet.",
+          "why": "The Zen 2 complex boundary showed up in games and in any latency-sensitive handoff between cores. More bandwidth was not the complaint. Distance was.",
+          "age": "enduring",
+          "ageWhy": "Later Zen generations keep a unified cache per chiplet as the baseline. The specific 32 MB size does not stay fixed. The lesson, that a cache domain should match the cores you tell the OS are close, is still how both vendors get in trouble when a tile or a chiplet boundary is invisible to software.",
+          "cites": [{ "doc": "amd1", "locator": "AMD64 APM Volume 1 and Volume 2. Cache topology is reported to software through the existing CPUID and APIC mechanisms, not through a new instruction." }]
+        },
+        {
+          "id": "z3-vcache",
+          "kind": "feature",
+          "title": "Stacked L3 cache",
+          "what": "The Ryzen 7 5800X3D, in 2022, stacks a SRAM die on the compute die and adds 64 MB of L3. Clocks are a little lower. Games that miss the ordinary cache get a large speedup. Server Milan-X does the same for EPYC.",
+          "why": "Some workloads are limited by memory latency and by L3 capacity, not by arithmetic throughput. A stacked die adds capacity without growing the logic process's SRAM to a size that would wreck clocks for every SKU.",
+          "age": "enduring",
+          "ageWhy": "X3D parts continue through Zen 4 and Zen 5, including the dual-stack 9950X3D2 in 2026. The trade, lower clock for a much larger cache, turned out to be the right one for games and the wrong one to force on every chip. AMD sells both. That is the feature aging well: as a choice, not as a replacement for the ordinary die.",
+          "cites": [{ "doc": "amd2026", "locator": "AMD 2026 year in review, the 3D V-Cache lineage as continued by the Ryzen 9000X3D parts. The 5800X3D is the 2022 start of that product line." }]
+        }
+      ]
+    },
+    {
+      "id": "adl",
+      "name": "Intel Alder Lake",
+      "vendor": "intel",
+      "year": 2021,
+      "line": "Performance cores and efficiency cores, LGA 1700",
+      "covers": "12th-generation Core, and Raptor Lake as the refresh with more cache and more efficiency cores. DDR4 and DDR5 on LGA 1700.",
+      "summary": "Two different cores in one client CPU, a scheduler that is supposed to know the difference, and the removal of client AVX-512. This is the sharpest Intel client break since AMD64.",
+      "changes": [
+        {
+          "id": "adl-hybrid",
+          "kind": "feature",
+          "title": "Performance cores and efficiency cores",
+          "what": "Golden Cove performance cores and Gracemont efficiency cores share one piece of silicon and one memory space. Thread Director reports hints so Windows 11 can place threads. A symmetric scheduler treats the cores as if they were the same and loses.",
+          "why": "More throughput per watt, and a way to add cores without adding more of the large core. Phone SoCs had already shown asymmetric CPUs. x86 operating systems had spent decades assuming identical cores.",
+          "age": "current",
+          "ageWhy": "Intel has kept hybrid client designs through Panther Lake. It is current, and it has stuck for several generations, which is evidence but not a verdict. The software tax is real: the OS, games with anti-cheat, and copy-protection that counted cores all had to learn. A symmetric chip is simpler. Intel judged the efficiency worth the complexity.",
+          "versus": {
+            "intel": "Hybrid from Alder Lake on, for the volume client parts.",
+            "amd": "Zen desktop and server cores in a socket are symmetric. AMD's asymmetry is chiplets and X3D cache, not two different core designs in one OS scheduler class, until later mobile parts complicate that sentence."
+          },
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, hybrid architecture and the CPUID leaves that describe performance and efficiency cores" }]
+        },
+        {
+          "id": "adl-avx512",
+          "kind": "instruction",
+          "title": "AVX-512 is fused off",
+          "what": "Early desktop samples could enable AVX-512 on the performance cores. Shipping firmware fuses it off. The efficiency cores do not implement it, and a process is not allowed to see two different vector ISAs.",
+          "why": "One thread migrating from a performance core to an efficiency core would otherwise lose 512-bit state. Intel chose one ISA image for the whole chip over keeping the Tiger Lake vector width.",
+          "age": "retired",
+          "ageWhy": "Later Intel client generations do not bring AVX-512 back. Xeon keeps it. AMD ships it on Zen 4 and Zen 5 client parts, so the instruction family is not dead. It is dead as a promise that an Intel laptop and an Intel desktop and an AMD desktop all have it. Software in 2026 still needs a CPUID check and a fallback.",
+          "versus": {
+            "intel": "Client AVX-512 ends with Alder Lake's product decision.",
+            "amd": "Zen 4 desktops have AVX-512 while contemporary Intel desktops do not."
+          },
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, AVX-512. The chapter describes the feature. CPUID on an Alder Lake or later client part is the citation for its absence." }]
+        },
+        {
+          "id": "adl-platform",
+          "kind": "pin",
+          "title": "LGA 1700, DDR5, and PCIe 5",
+          "what": "A new socket, optional DDR4 or DDR5 on Alder Lake, and PCIe 5 for a few lanes. Raptor Lake keeps the socket and adds cores and cache. The next performance desktop socket does not.",
+          "why": "DDR5 and PCIe 5 were the platform refresh. Supporting DDR4 as well eased the memory-price problem at launch and split the board market.",
+          "age": "mixed",
+          "ageWhy": "DDR5 and PCIe 5 are enduring standards. LGA 1700 covers the 12th through 14th generations and then stops, a short life next to AM4. Dual DDR4 and DDR5 support was a transition feature and did not become a habit.",
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1. The socket is a platform fact. The programming consequence is the memory-type model software already uses." }]
+        }
+      ]
+    },
+    {
+      "id": "zen4",
+      "name": "AMD Zen 4",
+      "vendor": "amd",
+      "year": 2022,
+      "line": "AVX-512, AM5, DDR5",
+      "covers": "Ryzen 7000, EPYC Genoa and Bergamo, and the Zen 4 X3D parts. Raphael desktop parts include a small GPU in the I/O die.",
+      "summary": "AMD's desktop socket finally moves off AM4, and AMD picks up the 512-bit vector ISA Intel just removed from client chips. The 512-bit instructions run on a 256-bit data path.",
+      "changes": [
+        {
+          "id": "z4-avx512",
+          "kind": "instruction",
+          "title": "AVX-512 on a 256-bit data path",
+          "what": "Zen 4 implements AVX-512 instructions. A 512-bit operation is executed as two 256-bit passes. The architectural state is ZMM. The execution width is not.",
+          "why": "Software, especially HPC and the compiler intrinsics Intel had spent years promoting, already had AVX-512 paths. AMD could offer the ISA without paying for a full-width unit in this generation.",
+          "age": "enduring",
+          "ageWhy": "The ISA support continues in Zen 5, which widens the data path. The double-pumped implementation is a Zen 4 choice, and it is a useful reminder that a manual can require an instruction to work without requiring a particular throughput. Intel's client parts of the same years do not offer the instruction at all.",
+          "versus": {
+            "intel": "AVX-512 on Xeon. Not on Alder Lake, Raptor Lake, or the following client desktops.",
+            "amd": "AVX-512 on desktop Ryzen 7000 and on EPYC Genoa, at half the naive 512-bit throughput."
+          },
+          "cites": [{ "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, AVX-512 in the application programming model. The manual specifies the instruction behavior, not the 256-bit execution width." }]
+        },
+        {
+          "id": "z4-am5",
+          "kind": "pin",
+          "title": "AM5, DDR5, and a small desktop GPU",
+          "what": "AM5 is an LGA socket with DDR5 and PCIe 5. Ordinary Ryzen 7000 desktop chiplets include a small GPU in the I/O die, so a discrete card is no longer required to light a monitor. The high-power X3D and non-X3D parts share the socket.",
+          "why": "DDR4 and AM4 had had a long run. A new memory generation forced a new socket. The always-present GPU closes the old gap with Intel, where a mainstream Intel desktop had graphics unless you bought an F-suffix part.",
+          "age": "current",
+          "ageWhy": "AM5 is the current AMD desktop socket, and AMD has said support runs through 2029. The small I/O-die GPU is still there on later AM5 parts. It is current and, given the stated socket life, the pin decision is the one most likely to still matter at the end of the decade. That is a prediction about a promise, not a result.",
+          "cites": [{ "doc": "amd2026", "locator": "AMD 2026 year in review: Socket AM5 support stated through 2029, and the Ryzen 7000-derived platform those 2026 parts still drop into" }]
+        }
+      ]
+    },
+    {
+      "id": "mtl",
+      "name": "Intel Meteor Lake",
+      "vendor": "intel",
+      "year": 2023,
+      "line": "Tiled client SoC with an NPU",
+      "covers": "Core Ultra Series 1 mobile. Not a socketed desktop generation. Arrow Lake is the desktop tile successor.",
+      "summary": "Intel's client chip becomes a set of tiles: compute, graphics, SoC, and I/O. A neural processing unit sits beside the CPU. The new work is increasingly not an x86 instruction.",
+      "changes": [
+        {
+          "id": "mtl-tile",
+          "kind": "pin",
+          "title": "Tiles instead of one client die",
+          "what": "Foveros stacks and places a compute tile, a graphics tile, an SoC tile, and an I/O tile. Low-power efficiency cores on the SoC tile handle idle work. The package is the integration boundary the motherboard chipset used to be.",
+          "why": "The same yield and process argument as AMD's chiplets, plus a desire to build the GPU and the I/O on a different process from the CPU. Idle power needed a place to run that was not the big core.",
+          "age": "current",
+          "ageWhy": "Arrow Lake and Panther Lake keep the tiled client approach. It is current, not yet old enough to call permanent, and the scheduling complexity of 'efficiency cores in two different places' is the open scar. AMD's chiplets and Intel's tiles are now the same kind of product even though the connectors are not.",
+          "versus": {
+            "intel": "Starts tiled client SoCs with Meteor Lake.",
+            "amd": "Has shipped chiplets since Zen 2. The I/O die and the compute dies are the older version of this split."
+          },
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1, hybrid and processor topology leaves. The tiles are a package fact; software is supposed to learn the topology from the existing enumeration, not from a new ISA." }]
+        },
+        {
+          "id": "mtl-npu",
+          "kind": "feature",
+          "title": "An NPU that is not x86",
+          "what": "A neural processing unit on the SoC tile runs quantized inference. It has its own driver and its own instruction model. The x86 cores gain some AI-flavored integer SIMD, but the marketed TOPS number is the NPU and the GPU.",
+          "why": "Local inference became a product requirement for the 'AI PC' category. A big out-of-order core is a poor way to spend watts on dense matrix math.",
+          "age": "current",
+          "ageWhy": "Panther Lake raises the NPU further, so the block is not a one-generation stunt. It is also outside the x86 instruction set this page is mostly about. If it ages like the 387, it will be absorbed into the programming model everyone compiles for. If it ages like the processor serial number, the software stack will ignore it. In 2026 it is too early, and the software is not yet as universal as SSE2 became.",
+          "cites": [{ "doc": "intelS3", "locator": "Intel's January 2026 Series 3 press release, which continues this NPU line and states 50 TOPS for the top Panther Lake SKUs. Meteor Lake is the 2023 start of that client NPU." }]
+        }
+      ]
+    },
+    {
+      "id": "spr",
+      "name": "Intel Sapphire Rapids",
+      "vendor": "intel",
+      "year": 2023,
+      "line": "Xeon with AMX and AVX-512",
+      "covers": "4th Generation Xeon Scalable. Emerald Rapids is the refresh. This is the server card for the matrix extension desktop parts do not have.",
+      "summary": "Server x86 adds a tiled matrix unit, AMX, aimed at int8 inference. AVX-512 stays here after it leaves Intel's client chips. The desktop and the server instruction sets are now obviously different products.",
+      "changes": [
+        {
+          "id": "spr-amx",
+          "kind": "instruction",
+          "title": "Advanced Matrix Extensions",
+          "what": "AMX adds tile registers and instructions that multiply int8 and bf16 matrices into an accumulator tile. The state is large enough that an operating system must opt in before user code can touch it.",
+          "why": "AVX-512 can do matrix math and is a clumsy way to do the dense int8 kernels inference wants. A tile unit spends the same silicon more directly. GPUs were taking this workload, and Intel wanted it on the Xeon.",
+          "age": "current",
+          "ageWhy": "AMX remains a Xeon feature, not a Core desktop feature. It is current in servers and absent from the PCs this guide's client cards describe. Whether compilers and frameworks treat it as the default, the way they treated SSE2, is not settled. A matrix unit that only Xeon has can age into a niche accelerator even if the opcodes stay in the manual.",
+          "versus": {
+            "intel": "AMX on Xeon. The client NPU is a different block and a different software stack.",
+            "amd": "No AMX. EPYC uses AVX-512, and AMD's data-center GPU, for the same inference-shaped work."
+          },
+          "cites": [{ "doc": "sdm1", "locator": "Intel SDM Volume 1 (February 2026), Advanced Matrix Extensions" }]
+        }
+      ]
+    },
+    {
+      "id": "zen5",
+      "name": "AMD Zen 5",
+      "vendor": "amd",
+      "year": 2024,
+      "line": "Wider core, full-width AVX-512, AM5",
+      "covers": "Ryzen 9000, EPYC Turin, and the 2026 X3D parts including the Ryzen 9 9950X3D2. Desktop Zen 6 had not shipped by 17 December 2026.",
+      "summary": "The current AMD desktop generation. AVX-512 gets a real 512-bit data path. The socket does not change. In 2026 the stacked-cache flagship puts a cache die on both chiplets, fixing the asymmetry of the earlier 16-core X3D parts.",
+      "changes": [
+        {
+          "id": "z5-wide",
+          "kind": "feature",
+          "title": "A wider front end and a 512-bit data path",
+          "what": "Zen 5 widens dispatch and execution relative to Zen 4. AVX-512 instructions are no longer split into two 256-bit passes as the way the core is organized. The ISA does not change just because the throughput does.",
+          "why": "Zen 4 had the encoding and left throughput on the table. A wider core is the ordinary generational bet once the socket and the instruction set are stable.",
+          "age": "current",
+          "ageWhy": "This is the shipping AMD performance core. It is too new to call enduring. Widening a core that already has the instruction set is the change that has aged well every previous time the instruction set itself was the right one. That is the argument, not yet the history.",
+          "cites": [{ "doc": "amd1", "locator": "AMD64 APM Volume 1, revision 3.25, AVX-512. Throughput and data-path width are microarchitecture. The manual is the contract that both Zen 4 and Zen 5 implement." }]
+        },
+        {
+          "id": "z5-x3d2",
+          "kind": "feature",
+          "title": "Stacked cache on both chiplets",
+          "what": "The Ryzen 9 9950X3D2, on sale 22 April 2026, puts 3D V-Cache on both CPU chiplets. AMD's count is 208 MB of cache, with boost up to 5.6 GHz. Earlier 16-core X3D parts stacked cache on one chiplet only, and the scheduler had to prefer that chiplet for games and the other for clock-sensitive work.",
+          "why": "Asymmetric cache made a 16-core desktop into two different CPUs in one socket. Games wanted the cache die. Compiles wanted the faster die. Putting the stack on both removes the choice.",
+          "age": "current",
+          "ageWhy": "Current, and it is the correction of a mixed design rather than a brand-new idea. Single-stack X3D from the 5800X3D onward already showed that the cache works. The asymmetric 16-core version was the part that aged poorly inside a single generation. Dual stack is AMD agreeing with that.",
+          "cites": [{ "doc": "amd2026", "locator": "AMD 2026 year in review: Ryzen 9 9950X3D2 on sale 22 April 2026, 3D V-Cache on both chiplets, 208 MB, boost up to 5.6 GHz" }]
+        },
+        {
+          "id": "z5-am5",
+          "kind": "pin",
+          "title": "The same AM5 pins",
+          "what": "Zen 5 desktop parts use the AM5 socket introduced with Zen 4. AMD's 2026 year in review states that AM5 support runs through 2029. A 2026 Ryzen 5 7500 still shows up as a new AM5 part, and a new AM4 part still shows up beside it.",
+          "why": "A socket change forces a new motherboard. AMD's recent commercial argument is that the board outlives the CPU. Zen 5 did not require new memory or a new link to make the core wider.",
+          "age": "current",
+          "ageWhy": "Keeping the socket is the pin decision that has differentiated AMD from Intel in this decade. It is current, and it is a published commitment through 2029, not a completed one. Intel's LGA 1700 and LGA 1851 are the contrasting short platforms.",
+          "versus": {
+            "intel": "Alder Lake's LGA 1700 and Arrow Lake's LGA 1851 are one or two product generations each.",
+            "amd": "AM4 lasted from Zen through Zen 3 and still received a new part in 2026. AM5 is the sequel to that policy."
+          },
+          "cites": [{ "doc": "amd2026", "locator": "AMD 2026 year in review, Computex 2026 section: AM5 support through 2029, and the new Ryzen 5 parts for AM4 and AM5" }]
+        }
+      ]
+    },
+    {
+      "id": "arl",
+      "name": "Intel Arrow Lake",
+      "vendor": "intel",
+      "year": 2024,
+      "line": "Tiled desktop, no Hyper-Threading, LGA 1851",
+      "covers": "Core Ultra 200S desktop, and the Core Ultra 200S Plus refresh on sale from 26 March 2026. Lunar Lake is the 2024 low-power laptop cousin: on-package memory, also without SMT.",
+      "summary": "The current Intel desktop generation. The performance cores ship without SMT. The March 2026 Plus parts add efficiency cores and a software tool, not a new instruction set or a new socket. Nova Lake, the following desktop generation, was not shipping on 17 December 2026.",
+      "changes": [
+        {
+          "id": "arl-nosmt",
+          "kind": "feature",
+          "title": "Desktop performance cores without SMT",
+          "what": "Arrow Lake desktop cores expose one thread each. The thread count on the box is the core count. Lunar Lake laptops had already shipped without SMT. Intel's older client parts, and AMD's Zen parts, still advertise two threads per performance core.",
+          "why": "Two threads share execution resources that a wide core might rather give to one thread, and the second architectural state costs area and verification. Intel judged that, on these cores, the area was better spent elsewhere. The public manuals still describe Hyper-Threading. This product does not implement it.",
+          "age": "current",
+          "ageWhy": "Too new to bury, and too sharp to ignore. SMT has otherwise been enduring since Nehalem and Zen. If later Intel desktops stay single-threaded per core, schedulers and licensing that assume two threads per core will have been aimed at a feature Intel walked back. If SMT returns, Arrow Lake will look like the Bulldozer module: a resource-sharing choice the next core undid.",
+          "versus": {
+            "intel": "No Hyper-Threading on Arrow Lake desktop or on Lunar Lake.",
+            "amd": "Zen 5 still has two-way SMT, including the 2026 X3D parts."
+          },
+          "cites": [
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1, Hyper-Threading. The chapter describes the feature. CPUID on an Arrow Lake desktop part is how software sees that it is not there." },
+            { "doc": "intel200s", "locator": "Intel newsroom, 11 March 2026, Core Ultra 200S Plus. The Plus parts add E-cores on this same family: 8P+16E on the 270K Plus and 6P+12E on the 250K Plus." }
+          ]
+        },
+        {
+          "id": "arl-plus",
+          "kind": "feature",
+          "title": "More efficiency cores, and a binary optimizer",
+          "what": "The Core Ultra 7 270K Plus and Core Ultra 5 250K Plus add four efficiency cores over the 265K and 245K, and Intel describes a Binary Optimization Tool that rewrites selected game binaries as they run. Availability was 26 March 2026. Suggested prices in the announcement start at $299 and $199.",
+          "why": "A socket refresh that does not require a new motherboard is how a vendor spends a year when the next platform is not ready. More small cores raise threaded numbers. A software translator is an attempt to get performance from games that will not be recompiled.",
+          "age": "current",
+          "ageWhy": "The extra E-cores are current and consistent with the hybrid bet. The binary optimizer is a software product sitting on top of the chip, closer in spirit to a driver than to SSE2. It should be judged by whether games still need it in a few years, not by the launch claim. This page does not treat it as an instruction-set change.",
+          "cites": [{ "doc": "intel200s", "locator": "Intel newsroom, 11 March 2026: 270K Plus and 250K Plus core counts, Binary Optimization Tool, retail from 26 March 2026" }]
+        },
+        {
+          "id": "arl-socket",
+          "kind": "pin",
+          "title": "LGA 1851",
+          "what": "Arrow Lake desktop and the 200S Plus refresh use LGA 1851 and DDR5. There is no DDR4 fallback of the kind Alder Lake offered. The following desktop generation was not a shipping product on 17 December 2026, so this is Intel's current desktop socket in this guide.",
+          "why": "A tiled CPU with a different power and I/O mix did not fit LGA 1700. DDR4 support was no longer worth splitting the board designs.",
+          "age": "current",
+          "ageWhy": "Current, and likely short, if Intel's next desktop platform repeats the last two socket changes. That is a pattern, not a specification of an unshipped product. The pin fact this page will stand on is the one AMD published: AM5 has a stated life through 2029, and LGA 1851 does not have an equivalent public promise.",
+          "cites": [{ "doc": "intel200s", "locator": "Intel newsroom, 11 March 2026, the 200S Plus parts as a refresh of the current desktop series rather than a new socket" }]
+        }
+      ]
+    },
+    {
+      "id": "ptl",
+      "name": "Intel Panther Lake",
+      "vendor": "intel",
+      "year": 2026,
+      "line": "Core Ultra Series 3, Intel 18A, mobile",
+      "covers": "Core Ultra Series 3 laptops, on sale from 27 January 2026, including the X9 and X7 graphics SKUs. Not a desktop socket chip. Edge SKUs were scheduled for the second quarter of 2026.",
+      "summary": "The newest Intel client family shipping on the date of this guide. It is a laptop and edge part, built on Intel 18A, with the hybrid and NPU direction of Meteor Lake continued and the process technology changed under it.",
+      "changes": [
+        {
+          "id": "ptl-18a",
+          "kind": "feature",
+          "title": "RibbonFET and backside power",
+          "what": "Series 3 is Intel's first client platform on the 18A process. Intel describes RibbonFET, a gate-all-around transistor, and PowerVia, backside power delivery. The company states up to 16 CPU cores, 12 Xe-cores of graphics, and 50 NPU TOPS on the top SKUs, with systems available globally from 27 January 2026.",
+          "why": "The transistor and the power wires are the constraint after the architectural outline, hybrid cores plus a GPU plus an NPU, is already set. Moving power to the back of the wafer frees front-side metal for signals and is meant to improve the performance the previous tiles could not get from the process alone.",
+          "age": "current",
+          "ageWhy": "Shipping, and too new to score. Process features are not instructions: software does not opt into PowerVia. They age by becoming the ordinary way a wafer is built, or by being a one-node experiment. This page will not pretend to know which, in the first year. The core-count and NPU figures above are Intel's launch numbers, not a benchmark result.",
+          "cites": [{ "doc": "intelS3", "locator": "Intel press release, 5 January 2026: 18A, up to 16 CPU cores, 12 Xe-cores, 50 NPU TOPS, systems from 27 January 2026" }]
+        },
+        {
+          "id": "ptl-scope",
+          "kind": "feature",
+          "title": "A laptop generation, not the whole x86 line",
+          "what": "Series 3 replaces Intel's thin-laptop line. It does not replace Arrow Lake on the desktop. AMD's shipping desktop line on the same date is still Zen 5 on AM5, with the 9950X3D2 as the stacked-cache flagship. EPYC and Xeon continue beside both.",
+          "why": "Client, desktop, and server have been different pins and, lately, different instruction subsets. A single 'current x86 chip' would hide the split this guide is about.",
+          "age": "current",
+          "ageWhy": "The split itself has aged into the structure of the market. One ISA, more than one product. AVX-512, AMX, SMT, and the NPU are the current proof. A program that wants to run on all of them still targets the enduring subset: 64-bit integer, SSE2 through AVX2 and FMA, the page tables, and CPUID to find the rest.",
+          "cites": [
+            { "doc": "intelS3", "locator": "Intel Series 3 press release: mobile and edge availability, not a desktop socket" },
+            { "doc": "amd2026", "locator": "AMD 2026 year in review: Ryzen 9000X3D parts, including 9950X3D2, still on AM5" },
+            { "doc": "sdm1", "locator": "Intel SDM Volume 1 (February 2026), the common programming model underneath both vendors' current parts" }
+          ]
+        }
+      ]
+    }
+  ]
+}
