@@ -13,8 +13,10 @@ const kindLabel = { pin: "Pins", instruction: "Instruction", feature: "Feature" 
 
 const frames = new Map();
 const frameOrder = [];
+const localPdf = new Map();
 let catalog = null;
 let activeCite = null;
+let citeToken = 0;
 
 function h(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -180,7 +182,23 @@ function spy() {
   for (const section of stage.querySelectorAll(".chip")) observer.observe(section);
 }
 
-function openCite(cite, button) {
+async function pdfUrl(id, doc) {
+  if (!doc.pdf) return null;
+  if (localPdf.has(id)) return localPdf.get(id);
+  const local = `pdf/${id}.pdf`;
+  try {
+    const res = await fetch(local, { method: "HEAD" });
+    const url = res.ok && res.headers.get("content-type")?.includes("pdf") ? local : doc.pdf;
+    localPdf.set(id, url);
+    return url;
+  } catch {
+    localPdf.set(id, doc.pdf);
+    return doc.pdf;
+  }
+}
+
+async function openCite(cite, button) {
+  const token = ++citeToken;
   const doc = catalog.documents[cite.doc];
   activeCite = cite;
   for (const node of document.querySelectorAll(".cite")) node.classList.remove("active");
@@ -196,43 +214,51 @@ function openCite(cite, button) {
   const official = document.querySelector("#reader-official");
   const same = doc.pdf && doc.official === doc.pdf;
   pdfLink.hidden = !doc.pdf;
-  if (doc.pdf) {
-    pdfLink.href = doc.pdf + (cite.page ? `#page=${cite.page}` : "");
-    pdfLink.textContent = "Open PDF in a new tab";
-  }
   official.hidden = same;
   official.href = doc.official;
-  official.textContent = doc.pdf ? "Publisher page" : "Open the document";
+  const officialIsPdf = /\.pdf(?:$|\?)/i.test(doc.official);
+  official.textContent = !doc.pdf ? "Open the document" : officialIsPdf ? "Publisher PDF" : "Publisher page";
   reader.classList.add("open");
-  mountPdf(doc, cite.page);
+  const wait = document.querySelector("#reader-wait");
+  if (doc.pdf) {
+    wait.hidden = false;
+    wait.textContent = "Opening the manual…";
+  }
+  const url = await pdfUrl(cite.doc, doc);
+  if (token !== citeToken) return;
+  if (url) {
+    pdfLink.href = url + (cite.page ? `#page=${cite.page}` : "");
+    pdfLink.textContent = "Open PDF in a new tab";
+  }
+  mountPdf(doc, cite.page, url);
 }
 
-function mountPdf(doc, page) {
+function mountPdf(doc, page, url) {
   const wait = document.querySelector("#reader-wait");
-  if (!doc.pdf) {
+  if (!url) {
     wait.hidden = false;
     wait.textContent = "This source is a web page, so it stays behind the publisher link rather than in the frame.";
     for (const frame of frames.values()) frame.classList.add("hidden-frame");
     return;
   }
-  const src = `${doc.pdf}#navpanes=0&toolbar=1${page ? `&page=${page}` : ""}`;
-  let frame = frames.get(doc.pdf);
+  const src = `${url}#navpanes=0&toolbar=1${page ? `&page=${page}` : ""}`;
+  let frame = frames.get(url);
   if (!frame) {
     frame = document.createElement("iframe");
     frame.title = doc.title;
     frame.addEventListener("load", () => { wait.hidden = true; });
-    frames.set(doc.pdf, frame);
+    frames.set(url, frame);
     frameHost.append(frame);
   }
-  const existing = frameOrder.indexOf(doc.pdf);
+  const existing = frameOrder.indexOf(url);
   if (existing >= 0) frameOrder.splice(existing, 1);
-  frameOrder.push(doc.pdf);
+  frameOrder.push(url);
   while (frameOrder.length > 2) {
     const old = frameOrder.shift();
     frames.get(old)?.remove();
     frames.delete(old);
   }
-  for (const [url, node] of frames) node.classList.toggle("hidden-frame", url !== doc.pdf);
+  for (const [key, node] of frames) node.classList.toggle("hidden-frame", key !== url);
   if (frame.dataset.src !== src) {
     wait.hidden = false;
     wait.textContent = page ? `Opening page ${page}…` : "Opening the manual…";

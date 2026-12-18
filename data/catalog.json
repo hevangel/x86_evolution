@@ -63,8 +63,8 @@
       "publisher": "Intel",
       "date": "February 2026",
       "official": "https://cdrdv2-public.intel.com/874241/253665-090-sdm-vol-1.pdf",
-      "pdf": "https://cdrdv2-public.intel.com/874241/253665-090-sdm-vol-1.pdf",
-      "note": "Intel order 253665-090US, February 2026, hosted by Intel. About 3.6 MB, so it opens faster than the historical scans. Section 2.1 is the architecture history. Later chapters are the current programming model. Intel's manual index is at intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html."
+      "pdf": "https://kib.kiev.ua/x86docs/Intel/SDMs/253665-090.pdf",
+      "note": "Intel order 253665-090US, February 2026. Intel's own file is sent with a download instruction, so a browser saves it instead of showing it in the panel. The panel loads the same order number from the x86docs archive, which is served as a viewable PDF of about 3.6 MB. Section 2.1 is the architecture history. Later chapters are the current programming model. Intel's manual index is at intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html."
     },
     "amd1": {
       "title": "AMD64 Architecture Programmer's Manual, Volume 1",
