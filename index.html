@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>x86 evolution</title>
-  <meta name="description" content="How x86 pins, instructions, and features changed from the 8080 to current Intel and AMD chips, why each change was made, and whether it lasted.">
+  <meta name="description" content="How x86 pins, instructions, and internal architecture changed from the 8080 to the Intel and AMD chips shipping today: what changed, why, what it cost, and whether it is still in use. Cited to the Intel and AMD manuals.">
   <link rel="stylesheet" href="assets/site.css">
   <script>
     try {
@@ -15,71 +15,38 @@
     } catch (e) {}
   </script>
 </head>
-<body>
-  <a class="skip" href="#stage">Skip to the history</a>
-  <header class="top">
-    <div class="brand">
-      <p class="kicker">Intel and AMD</p>
-      <h1>x86 evolution</h1>
-    </div>
-    <div class="tools">
+<body data-view="chronology">
+  <a class="skip" href="#stage">Skip to content</a>
+  <header class="top" id="top">
+    <div class="bar">
+      <a class="brand" href="#chronology" aria-label="x86 evolution, start of the chronology">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="6.5" y="6.5" width="11" height="11" rx="2"></rect>
+          <path d="M9.5 6.5V3M14.5 6.5V3M9.5 21v-3.5M14.5 21v-3.5M6.5 9.5H3M6.5 14.5H3M21 9.5h-3.5M21 14.5h-3.5"></path>
+        </svg>
+        <span class="brand-name">x86 <em>evolution</em></span>
+      </a>
+      <nav class="views" id="views" aria-label="Views"></nav>
       <label class="search">
-        <span>Search</span>
-        <input id="search" type="search" placeholder="pins, AVX, long mode…" autocomplete="off">
+        <input id="search" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search">
+        <kbd aria-hidden="true">/</kbd>
       </label>
-      <label>Vendor
-        <select id="vendor">
-          <option value="all">Both</option>
-          <option value="intel">Intel</option>
-          <option value="amd">AMD</option>
-        </select>
-      </label>
-      <label>Kind
-        <select id="kind">
-          <option value="all">All</option>
-          <option value="pin">Pins</option>
-          <option value="instruction">Instructions</option>
-          <option value="feature">Features</option>
-        </select>
-      </label>
-      <label>Aging
-        <select id="age">
-          <option value="all">All</option>
-          <option value="enduring">Enduring</option>
-          <option value="mixed">Mixed</option>
-          <option value="retired">Retired</option>
-          <option value="niche">Niche</option>
-          <option value="current">Current</option>
-        </select>
-      </label>
-      <label class="check"><input id="split" type="checkbox"> Vendor split</label>
-      <button id="theme" type="button">Dark mode</button>
-      <button id="manual" type="button">Manual</button>
+      <button id="theme" type="button" class="icon-button"></button>
     </div>
   </header>
+  <div class="toolbar" id="toolbar">
+    <button id="filter-toggle" type="button" class="filter-toggle" aria-expanded="false" aria-controls="filter-body"></button>
+    <div class="filter-body" id="filter-body"></div>
+  </div>
   <div class="layout">
     <nav id="rail" aria-label="Generations"></nav>
-    <main id="stage">
-      <p id="status" class="status">Loading the catalog…</p>
-    </main>
-    <aside id="reader" aria-label="Official document">
-      <div class="reader-bar">
-        <div>
-          <p id="reader-kicker" class="kicker">Official document</p>
-          <h2 id="reader-title">Choose a citation</h2>
-        </div>
-        <button id="reader-close" type="button" class="ghost">Close</button>
-      </div>
-      <p id="reader-note" class="reader-note">Each change has a button for the Intel or AMD publication it is based on. The manual opens here, at the cited section, and is not stored in this site.</p>
-      <p id="reader-locator" class="locator" hidden></p>
-      <div class="reader-actions">
-        <a id="reader-pdf" class="action" hidden target="_blank" rel="noreferrer">Open PDF</a>
-        <a id="reader-official" class="action" hidden target="_blank" rel="noreferrer">Publisher page</a>
-      </div>
-      <p id="reader-wait" class="wait" hidden>Opening the manual…</p>
-      <div id="reader-frame" class="frame"></div>
-    </aside>
+    <main id="stage" tabindex="-1"></main>
+    <aside id="reader" aria-label="Document"></aside>
   </div>
+  <div class="scrim" id="scrim" hidden></div>
+  <dialog id="terms" class="terms" aria-labelledby="terms-title"></dialog>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <noscript><p class="noscript">This page loads its catalog with JavaScript. Serve it with <code>node scripts/serve.mjs</code>.</p></noscript>
   <script type="module" src="assets/site.js"></script>
 </body>
 </html>
