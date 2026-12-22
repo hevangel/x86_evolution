@@ -261,6 +261,14 @@
       "official": "https://cdrdv2.intel.com/v1/dl/getContent/671098",
       "pdf": "https://kib.kiev.ua/x86docs/Intel/SDMs/335592-090.pdf",
       "note": "Intel order 335592-090US, February 2026, the model-specific register reference. Intel's button serves the current revision; the panel loads revision 090 from the x86docs archive so the cited pages match."
+    },
+    "amd20734": {
+      "title": "AMD Processor Recognition Application Note",
+      "publisher": "AMD",
+      "date": "January 1997",
+      "official": "https://kib.kiev.ua/x86docs/AMD/AMD-CPUID-Spec/20734D.pdf",
+      "pdf": "https://kib.kiev.ua/x86docs/AMD/AMD-CPUID-Spec/20734D.pdf",
+      "note": "AMD publication 20734D/0, January 1997. Archived on x86docs. Documents CPUID family, model, and feature encodings for Am486 (including Enhanced Am486) and Am5x86 processors."
     }
   },
   "eras": [
@@ -279,7 +287,7 @@
     {
       "id": "e32bit",
       "label": "Thirty-two bits, protection, and the cache",
-      "years": "1985 to 1993",
+      "years": "1985 to 1995",
       "blurb": "The 386 makes registers, addresses, and the bus 32 bits wide and adds paging. The 486 pulls the pipeline tight and puts a cache and the floating-point unit on the die. AMD becomes a second source of the same architecture."
     },
     {
@@ -1743,38 +1751,42 @@
     },
     {
       "id": "am486",
-      "name": "Am486 and Am5x86",
+      "name": "Am486",
       "vendor": "amd",
       "year": 1993,
-      "line": "486 socket, later a clock-quadrupled 5x86",
-      "covers": "Am486DX and DX2, write-back parts, and the Am5x86-P75 on a 486 socket.",
-      "summary": "AMD stays on the 486 socket while Intel moves the high end to the Pentium. Write-back cache and a 133 MHz 5x86 keep old boards in the market.",
+      "line": "486 socket (Socket 1/2/3), 1x to 3x clocks",
+      "covers": "Am486DX, SX, DX2, DX4, and Enhanced Am486 write-back parts on Socket 1/2/3.",
+      "summary": "AMD stays on the 486 socket while Intel moves the high end to the Pentium. Higher bus and multiplied clocks, write-back L1 cache, SMM, and CPUID on later Enhanced steppings keep 486 boards competitive.",
       "era": "e32bit",
-      "absent": {"instruction":"None. This generation is a faster core in an existing socket, not a new instruction."},
+      "absent": {"instruction":"None for the base Am486 line. Later Enhanced Am486 steppings adopt SMM (RSM) and CPUID already introduced on Intel 386SL, 486, and Pentium parts."},
       "changes": [
         {
           "id": "am486-wb",
           "kind": "feature",
           "also": ["pin"],
-          "alsoBrief": {"pin":"No new socket: a 133 MHz core on the same 33 MHz bus, in a 486 socket"},
-          "title": "Write-back cache and a 486 sold against a Pentium",
-          "brief": "Write-back cache, and a clock-quadrupled 486 on the 486 socket",
-          "what": "Later Am486 parts use a write-back L1 instead of write-through. The Am5x86 runs a 486-class core at 133 MHz on a 33 MHz bus, with a larger write-back cache, in a 486 socket.",
-          "problem": "A huge installed base of 486 boards could not take a Pentium. Write-back cuts bus traffic. A multiplied clock spends transistors on a part the board already fits.",
-          "how": "A write-through cache sends every write to the bus at once. A write-back cache marks the line modified and writes it back only on eviction, so a variable updated in a loop costs no bus cycles. The Am5x86 multiplies the 33 MHz bus clock by four for the core.",
-          "benefit": "Less bus traffic and a faster core on the motherboards people already own.",
-          "cost": "Write-back needs a coherency protocol, because memory no longer reflects what the cache holds. The 5x86's rating compares against a Pentium the board cannot take.",
+          "alsoBrief": {"pin":"Stays in Socket 1/2/3 (initially 5V, later 3.3V on DX4 and Enhanced parts) with 1x, 2x, and 3x clock multipliers"},
+          "title": "Higher clocks and write-back L1 cache on the 486 socket",
+          "brief": "486-class core from 25 to 120 MHz, 40 MHz bus options, and Enhanced write-back L1 cache",
+          "what": "Launched in April 1993, the Am486 family spans 25 MHz to 120 MHz across 1x, 2x, and 3x multipliers, including 40 MHz FSB parts (DX-40, DX2-80, DX4-120). Early parts carry an 8 KB unified write-through L1 cache; Enhanced Am486 parts move to 8 KB (and select 16 KB) write-back cache, plus SMM and CPUID support (Family 4, Models 3/7/8/9).",
+          "problem": "A huge installed base of 486 motherboards could not take a Pentium. Faster bus options, clock multiplication, and write-back cache squeeze more performance out of sockets already in the field.",
+          "how": "A write-through cache sends every write to the bus at once. A write-back cache marks the line modified and writes it back only on eviction, so a variable updated in a loop costs no bus cycles. Earlier Am486 parts run at 5V, while DX4 and Enhanced parts shift to 3.3V with selectable 1x, 2x, or 3x internal clocks.",
+          "benefit": "Less bus traffic and a faster core on existing Socket 1/2/3 motherboards, with 40 MHz bus parts offering higher bandwidth than 33 MHz Intel counterparts.",
+          "cost": "Write-back needs a coherency protocol, because memory no longer reflects what the cache holds. Staying on a single-issue 486 core leaves AMD trailing Pentium integer and floating-point throughput.",
           "status": "retired",
-          "statusWhy": "The socket and the 5x86 rating are retired. Write-back caches are enduring. So is the product move: a faster core in last year's socket. AMD's long AM4 and AM5 windows are the grown-up version of the same bet.",
+          "statusWhy": "The Socket 1/2/3 platform is retired. Write-back caches, SMM, and CPUID are enduring. So is the product move: keeping an existing socket alive with faster derivatives while a newer platform ramps.",
           "threads": ["memory","power","market"],
           "versus": {
-            "intel": "Pushed new systems onto the Pentium and a new socket. Later Intel 486s also gained write-back, but the high end had moved.",
-            "amd": "Competed for the remaining 486 budget and had to use a performance rating because the clock number was no longer the whole product."
+            "intel": "Pushed new systems onto the Pentium and a new socket. Later Intel 486s also gained write-back, SMM, and CPUID, but the high end had moved.",
+            "amd": "Competed across the 486 socket lifecycle with 40 MHz bus options, DX4-120, and Enhanced write-back parts before introducing the Am5x86-P75."
           },
           "cites": [
             {
               "doc": "i486",
               "locator": "Intel 486 Programmer's Reference Manual, on-chip cache. Write-back versus write-through is a cache-policy choice on top of that 486 cache architecture."
+            },
+            {
+              "doc": "amd20734",
+              "locator": "AMD Processor Recognition Application Note (20734D/0), Family 4 CPUID model encodings for Am486 and Enhanced Am486 (Models 3, 7, 8, and 9)."
             }
           ]
         }
@@ -1996,6 +2008,49 @@
           "cites": [
             {"doc":"sdm2","locator":"Intel SDM Volume 2A (325383-090), CMOVcc, Conditional Move, printed page 3-157"},
             {"doc":"amd3","locator":"AMD64 APM Volume 3 (24594, revision 3.36), the instruction reference entries for CMOVcc and FCMOVcc"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "am5x86",
+      "name": "Am5x86",
+      "vendor": "amd",
+      "year": 1995,
+      "line": "Clock-quadrupled 486-socket upgrade (Am5x86-P75)",
+      "covers": "Am5x86-P75 (133 MHz) and higher-binned 150/160 MHz variants on Socket 3.",
+      "summary": "A late-1995 Enhanced Am486 derivative with a 4x internal multiplier and 16 KB write-back L1 cache, introducing AMD's P-Rating to rival the Pentium-75 on existing 486 boards.",
+      "era": "e32bit",
+      "absent": {"instruction":"None. Still strictly a 486-class ISA with no Pentium instructions such as CMPXCHG8B or RDTSC."},
+      "changes": [
+        {
+          "id": "am5x86-x4",
+          "kind": "feature",
+          "also": ["pin"],
+          "alsoBrief": {"pin":"Reinterprets CLKMUL (pin R-17) low as 4x instead of 2x on Socket 3 at 3.45V, and selects cache policy via WB/WT"},
+          "title": "A 4x clock multiplier, 16 KB write-back cache, and P-Rating branding",
+          "brief": "Enhanced Am486 on 350 nm running 4x the bus clock with 16 KB L1 cache in Socket 3",
+          "what": "Launched in November 1995, the Am5x86 (codename X5) runs a single-issue 486-class core at 133 MHz on a 33 MHz bus (with 150/160 MHz higher-binned variants), doubles the standard L1 cache to 16 KB unified write-back, and adopts AMD's first PR (P-Rating) name, Am5x86-P75. CPUID reports Family 4, Model 14 (0xE) for write-through and Model 15 (0xF) for write-back.",
+          "problem": "With the K5 delayed and a large base of Socket 3 boards still in use, AMD needed a drop-in Pentium-75 competitor that ran far faster than 3x the 33 MHz bus without requiring new motherboard multiplier pins.",
+          "how": "On Enhanced Am486 parts, pulling CLKMUL (pin R-17) low selects a 2x internal multiplier. The Am5x86 reinterprets CLKMUL low as 4x, reaching 133 MHz on a 33 MHz bus using existing 2x jumper settings. The WB/WT pin selects write-back or write-through mode for the 16 KB unified L1 cache. Built on 350 nm, it runs at 3.45V on Socket 3 (or Socket 1/2 via a voltage-regulator interposer).",
+          "benefit": "Delivered near Pentium-75 integer performance on existing 486 motherboards with a standardized 16 KB L1 cache and no motherboard redesign.",
+          "cost": "Still a single-issue 486 pipeline with no superscalar dual-issue and no Pentium instructions (CMPXCHG8B, RDTSC). Older BIOSes that did not recognize the new CPUID models (0xE/0xF) or 4x CLKMUL strap needed updates to identify or configure the cache properly.",
+          "status": "retired",
+          "statusWhy": "The socket, the 4x pin-strapping trick, and the P-Rating against Pentium-75 are retired. Performance ratings returned later with the Athlon XP when clock speed stopped tracking throughput, and doubling L1 cache for an existing socket remains a classic upgrade tactic.",
+          "threads": ["memory","power","market"],
+          "versus": {
+            "intel": "Had already moved its mainstream line to the dual-issue Pentium and Socket 5/7, adding CMPXCHG8B and RDTSC.",
+            "amd": "Stretched Socket 3 one more year with a 350 nm, 4x-clocked 486 derivative and P-Rating branding while finishing the delayed K5."
+          },
+          "cites": [
+            {
+              "doc": "amd20734",
+              "locator": "AMD Processor Recognition Application Note (20734D/0), Family 4 CPUID model encodings for Am5x86-WT (Model 14, 0xE) and Am5x86-WB (Model 15, 0xF)."
+            },
+            {
+              "doc": "i486",
+              "locator": "Intel 486 Programmer's Reference Manual, on-chip unified cache and 486-class ISA baseline that the Am5x86 retains."
+            }
           ]
         }
       ]

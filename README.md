@@ -6,10 +6,10 @@ A static page about how x86 changed from the Intel 8080 to the Intel and AMD chi
 
 Each generation is read through three layers: the pins, the instruction set, and the internal architecture. The panel at the top of every generation says what changed at each layer, or says in words that the layer did not change. Below it, each change is a card that answers the same six questions: what changed, the problem it solved, how it works, the benefit, the cost and trade-off, and the status today. Status is judged against the chips shipping on 17 December 2026: Enduring, Mixed, Obsoleted, Niche, or Too new to call.
 
-- **Chronology**: 49 generations in ten eras, from the 8080 to Panther Lake. Where Intel and AMD shipped a different encoding, different pins, or a different answer to the same problem, the card shows both side by side.
+- **Chronology**: 50 generations in ten eras, from the 8080 to Panther Lake. Where Intel and AMD shipped a different encoding, different pins, or a different answer to the same problem, the card shows both side by side.
 - **Threads**: eleven ideas that run across the generations, such as addressing, the bus, vector math, the pipeline, and protection. A thread shows its changes in order, as the same full cards.
 - **Glossary**: 71 terms. A dotted term in the text shows its definition on hover and opens the full entry on click.
-- **Sources**: the 21 Intel and AMD publications behind the citations, each with the changes that cite it.
+- **Sources**: the 22 Intel and AMD publications behind the citations, each with the changes that cite it.
 
 Filters narrow the page by layer, vendor, status, and search. "Only where Intel and AMD differ" keeps the cards that compare the two.
 
